@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>TEST 41216 | ระบบติวสอบประมวลกฎหมายอาญา (ชุดวิชา 41216 มสธ.)</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%230f2744' stroke='%23c59b27' stroke-width='5'/%3E%3Cpath d='M60 16 L95 30 V58 C95 81 79 98 60 105 C41 98 25 81 25 58 V30 Z' fill='%23ffffff'/%3E%3Cpath d='M60 16 L95 30 V58 C95 81 79 98 60 105 Z' fill='%23991b1b'/%3E%3Cpath d='M51 54 L58 61 L73 45' fill='none' stroke='%23c59b27' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <style>
+        /* ==================== DESIGN TOKENS & VARIABLES ==================== */
+        :root {
+            --bg-body: #f4f6f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-input: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --navy: #0f2744;
+            --navy-light: #1e3a5f;
+            --crimson: #991b1b;
+            --gold: #c59b27;
+            --gold-soft: rgba(197, 155, 39, 0.15);
+            --success: #15803d;
+            --success-soft: #dcfce7;
+            --danger: #b91c1c;
+            --danger-soft: #fee2e2;
+            --warning: #b45309;
+            --warning-soft: #fef3c7;
+            --shadow: 0 4px 14px rgba(15, 39, 68, 0.08);
+            --radius: 14px;
+            --font-scale: 1;
+        }
+
+        html.dark {
+            --bg-body: #091322;
+            --bg-card: #11223a;
+            --bg-subtle: #0c192c;
+            --bg-input: #0a1628;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #263d5e;
+            --navy: #0f2744;
+            --navy-light: #1d3c66;
+            --gold: #eab308;
+            --gold-soft: rgba(234, 179, 8, 0.18);
+            --success: #4ade80;
+            --success-soft: rgba(22, 101, 52, 0.35);
+            --danger: #f87171;
+            --danger-soft: rgba(153, 27, 27, 0.35);
+            --warning: #fbbf24;
+            --warning-soft: rgba(146, 64, 14, 0.35);
+            --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Tahoma", "Leelawadee UI", "Segoe UI", sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: calc(16px * var(--font-scale));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ==================== HEADER ==================== */
+        .app-header {
+            background: linear-gradient(135deg, #0a1b30 0%, #0f2744 60%, #16355c 100%);
+            color: #ffffff;
+            border-bottom: 2px solid #c59b27;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 3px;
+            border: 2px solid #c59b27;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.06em;
+            color: #fbbf24;
+        }
+
+        .brand-badge {
+            background: #c59b27;
+            color: #091322;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .brand-sub {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 10px;
+            padding: 7px 11px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.15s, transform 0.1s;
+        }
+
+        .tool-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .tool-btn:active {
+            transform: scale(0.97);
+        }
+
+        .tool-btn.locked {
+            background: #c59b27;
+            color: #091322;
+            border-color: #fde047;
+            box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.35);
+        }
+
+        .lock-banner {
+            background: #fef3c7;
+            color: #78350f;
+            border-bottom: 1px solid #f59e0b;
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            display: none;
+        }
+
+        html.dark .lock-banner {
+            background: rgba(120, 53, 15, 0.45);
+            color: #fde68a;
+            border-bottom-color: #b45309;
+        }
+
+        .lock-banner-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ==================== LAYOUT & CARDS ==================== */
+        .container {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 18px 16px 36px;
+            flex: 1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px;
+        }
+
+        .card-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        html.dark .card-title {
+            color: var(--gold);
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media (min-width: 768px) {
+            .kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .kpi-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .kpi-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .kpi-val {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        .kpi-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Quick Start Banner */
+        .hero-box {
+            background: linear-gradient(135deg, #0f2744 0%, #1a3a63 70%, #7f1d1d 100%);
+            color: #ffffff;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 18px;
+            border: 1px solid #c59b27;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(197, 155, 39, 0.25);
+            border: 1px solid #c59b27;
+            color: #fde047;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .hero-desc {
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            margin-bottom: 14px;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .quick-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 960px) {
+            .quick-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .quick-btn {
+            border: none;
+            border-radius: 12px;
+            padding: 13px 14px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-family: inherit;
+            transition: transform 0.12s, opacity 0.15s;
+        }
+
+        .quick-btn:active {
+            transform: scale(0.98);
+        }
+
+        .quick-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .quick-btn strong {
+            font-size: 0.88rem;
+        }
+
+        .quick-btn span {
+            font-size: 0.74rem;
+            opacity: 0.9;
+        }
+
+        .q-gold { background: #c59b27; color: #091322; }
+        .q-emerald { background: #16a34a; color: #ffffff; }
+        .q-crimson { background: #991b1b; color: #ffffff; border: 1px solid rgba(255,255,255,0.2); }
+        .q-navy { background: rgba(255,255,255,0.14); color: #fde047; border: 1px solid rgba(253,224,71,0.4); }
+
+        /* Main Two-Column Setup */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        @media (min-width: 900px) {
+            .main-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+        }
+
+        .cat-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .cat-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .cat-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 7px 9px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .cat-item input {
+            margin-top: 3px;
+            accent-color: #0f2744;
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .mode-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .mode-card {
+            display: block;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            background: var(--bg-subtle);
+        }
+
+        .mode-card.active {
+            border-color: #0f2744;
+            background: var(--gold-soft);
+        }
+
+        html.dark .mode-card.active {
+            border-color: #eab308;
+        }
+
+        .mode-card input {
+            margin-right: 6px;
+            accent-color: #0f2744;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .two-col {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        select, input[type="text"], input[type="number"], textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 18px;
+            border-radius: 11px;
+            border: 1px solid transparent;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.15s, transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: #0f2744;
+            color: #ffffff;
+            border-color: #c59b27;
+        }
+
+        html.dark .btn-primary {
+            background: #c59b27;
+            color: #091322;
+        }
+
+        .btn-success {
+            background: #15803d;
+            color: #ffffff;
+        }
+
+        .btn-danger {
+            background: #991b1b;
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 0.78rem;
+            border-radius: 8px;
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: #1d4ed8;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+            font-family: inherit;
+        }
+
+        html.dark .link-btn {
+            color: #fbbf24;
+        }
+
+        /* Progress Bar */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0f2744, #c59b27);
+            transition: width 0.25s ease;
+        }
+
+        /* ==================== QUIZ VIEW ==================== */
+        .quiz-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .timer-pill {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--navy);
+        }
+
+        html.dark .timer-pill {
+            color: var(--gold);
+        }
+
+        .timer-pill.urgent {
+            color: #dc2626 !important;
+            border-color: #dc2626;
+        }
+
+        .q-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .badge-cat {
+            background: rgba(15, 39, 68, 0.1);
+            color: #0f2744;
+        }
+
+        html.dark .badge-cat {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+
+        .badge-sec {
+            background: var(--gold-soft);
+            color: #92400e;
+            border: 1px solid rgba(197, 155, 39, 0.45);
+        }
+
+        html.dark .badge-sec {
+            color: #fde047;
+        }
+
+        .q-text {
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        .options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .opt-btn {
+            width: 100%;
+            text-align: left;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 13px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.96rem;
+            line-height: 1.55;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .opt-btn:hover {
+            border-color: #c59b27;
+        }
+
+        .opt-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .opt-btn.selected {
+            border-color: #0f2744;
+            background: var(--gold-soft);
+        }
+
+        html.dark .opt-btn.selected {
+            border-color: #eab308;
+        }
+
+        .opt-btn.selected .opt-letter {
+            background: #0f2744;
+            color: #ffffff;
+            border-color: #0f2744;
+        }
+
+        .opt-btn.correct {
+            border-color: #16a34a;
+            background: var(--success-soft);
+        }
+
+        .opt-btn.correct .opt-letter {
+            background: #16a34a;
+            color: #ffffff;
+            border-color: #16a34a;
+        }
+
+        .opt-btn.wrong {
+            border-color: #dc2626;
+            background: var(--danger-soft);
+        }
+
+        .opt-btn.wrong .opt-letter {
+            background: #dc2626;
+            color: #ffffff;
+            border-color: #dc2626;
+        }
+
+        .opt-btn.dimmed {
+            opacity: 0.65;
+        }
+
+        .exp-box {
+            margin-top: 16px;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 5px solid #16a34a;
+            background: var(--success-soft);
+        }
+
+        .exp-box.is-wrong {
+            border-left-color: #dc2626;
+            background: var(--danger-soft);
+        }
+
+        .quiz-nav-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        /* ==================== RESULTS TABLE & REVIEW ==================== */
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        @media (min-width: 640px) {
+            .score-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        th {
+            background: var(--bg-subtle);
+            font-weight: 800;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid #16a34a;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .review-card.wrong {
+            border-left-color: #dc2626;
+        }
+
+        /* ==================== MODALS & TOAST ==================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            max-width: 560px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 12px;
+            padding: 4px;
+        }
+
+        @media (min-width: 520px) {
+            .nav-grid {
+                grid-template-columns: repeat(10, 1fr);
+            }
+        }
+
+        .nav-cell {
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .nav-cell.ans-ok { background: #16a34a; color: #fff; border-color: #16a34a; }
+        .nav-cell.ans-no { background: #dc2626; color: #fff; border-color: #dc2626; }
+        .nav-cell.flagged { outline: 2px solid #f59e0b; }
+        .nav-cell.current { box-shadow: 0 0 0 2px #0f2744; transform: scale(1.05); }
+        html.dark .nav-cell.current { box-shadow: 0 0 0 2px #eab308; }
+
+        .toast-wrap {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            z-index: 120;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 340px;
+        }
+
+        .toast-item {
+            background: #0f2744;
+            color: #ffffff;
+            border: 1px solid #c59b27;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .toast-item.err { background: #991b1b; border-color: #fca5a5; }
+        .toast-item.ok { background: #14532d; border-color: #86efac; }
+
+        .app-footer {
+            text-align: center;
+            padding: 14px 16px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #000000 !important; }
+            .card, .review-card { box-shadow: none !important; border: 1px solid #94a3b8 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="app-header no-print">
+        <div class="header-inner">
+            <div class="brand-box" id="brandHomeBtn">
+                <div class="brand-logo">
+                    <!-- Inline SVG Shield / Scales / Book / Checkmark Logo -->
+                    <svg viewBox="0 0 120 120" width="40" height="40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="โลโก้ TEST 41216">
+                        <circle cx="60" cy="60" r="55" fill="#0f2744"/>
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="#c59b27" stroke-width="3.5"/>
+                        <path d="M60 15 L95 29 V57 C95 80 79 97 60 104 C41 97 25 80 25 57 V29 Z" fill="#ffffff" stroke="#0f2744" stroke-width="3"/>
+                        <path d="M60 15 L95 29 V57 C95 80 79 97 60 104 Z" fill="#991b1b"/>
+                        <rect x="57.5" y="27" width="5" height="46" rx="2" fill="#0f2744"/>
+                        <path d="M35 41 Q47.5 36 60 41 Q72.5 36 85 41" fill="none" stroke="#c59b27" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M28 55 Q35 62 42 55 Z M78 55 Q85 62 92 55 Z" fill="#0f2744"/>
+                        <path d="M51 54 L58 61 L73 45" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M51 54 L58 61 L73 45" fill="none" stroke="#0f2744" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M30 75 Q45 70 60 76 Q75 70 90 75 L94 87 Q75 81 60 88 Q45 81 26 87 Z" fill="#ffffff" stroke="#0f2744" stroke-width="3" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title-row">
+                        <span class="brand-name">TEST 41216</span>
+                        <span class="brand-badge" id="headerCountBadge">พร้อมใช้งานออฟไลน์ 100%</span>
+                    </div>
+                    <div class="brand-sub">คลังข้อสอบประมวลกฎหมายอาญา (ชุดวิชา 41216 มสธ.)</div>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <button type="button" class="tool-btn" id="btnLockApp" title="เปิด/ปิด โหมดล็อคแอปป้องกันปิดหน้าจอและบันทึกสถานะอัตโนมัติ">🔓 ปลดล็อค</button>
+                <button type="button" class="tool-btn" id="btnFontDec" title="ลดขนาดตัวอักษร">ก-</button>
+                <button type="button" class="tool-btn" id="btnFontInc" title="เพิ่มขนาดตัวอักษร">ก+</button>
+                <button type="button" class="tool-btn" id="btnThemeToggle" title="สลับโหมดมืด/สว่าง">🌙 ธีมมืด</button>
+                <button type="button" class="tool-btn" id="btnOpenManage">📚 คลังข้อสอบ</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- แถบสถานะโหมดล็อคแอป -->
+    <div class="lock-banner no-print" id="lockBanner">
+        <div class="lock-banner-inner">
+            <span>🔒 <strong>โหมดล็อคแอปทำงานอยู่:</strong> ป้องกันการปิดแท็บ/ปัดย้อนกลับ เปิดหน้าจอค้างอัตโนมัติ และบันทึกคำตอบทุกวินาที</span>
+            <span id="wakeStatusText"><strong>สถานะจอ:</strong> พร้อมทำงาน</span>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="container">
+
+        <!-- ==================== VIEW 1: HOME ==================== -->
+        <section id="viewHome">
+            <div class="kpi-grid">
+                <div class="kpi-box">
+                    <div class="kpi-label">คลังข้อสอบทั้งหมด</div>
+                    <div class="kpi-val" id="kpiTotal">0 ข้อ</div>
+                    <div class="kpi-sub">ครอบคลุม 9 หมวด & จับคู่มาตรา</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-label">ทำไปแล้วสะสม</div>
+                    <div class="kpi-val" style="color: var(--success);" id="kpiAnswered">0 ข้อ</div>
+                    <div class="kpi-sub">บันทึกอัตโนมัติในเครื่อง</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-label">อัตราตอบถูก</div>
+                    <div class="kpi-val" style="color: var(--gold);" id="kpiAccuracy">0%</div>
+                    <div class="kpi-sub">เกณฑ์ผ่าน มสธ. 60%</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-label">ข้อที่เคยตอบผิด</div>
+                    <div class="kpi-val" style="color: var(--danger);" id="kpiWrong">0 ข้อ</div>
+                    <div class="kpi-sub">กดทบทวนเฉพาะจุดอ่อนได้</div>
+                </div>
+            </div>
+
+            <!-- Quick Start Banner -->
+            <div class="hero-box">
+                <div class="hero-tag">✨ ทำงานได้ทั้งออนไลน์และออฟไลน์ 100% (ไม่ต้องต่อเน็ตก็เปิดได้)</div>
+                <div class="hero-title">เริ่มติวสอบด่วน (Quick Start)</div>
+                <div class="hero-desc">เลือกฝึกทำข้อสอบประมวลกฎหมายอาญา ชุดวิชา 41216 มสธ. พร้อมเฉลยและคำอธิบายมาตราทุกข้อ</div>
+                <div class="quick-grid">
+                    <button type="button" class="quick-btn q-gold" id="btnQuickAll">
+                        <strong>📘 ฝึกซ้อมทั้งหมด (<span id="quickAllCount">0</span> ข้อ)</strong>
+                        <span>ตรวจเฉลยและอ่านตัวบททันที</span>
+                    </button>
+                    <button type="button" class="quick-btn q-emerald" id="btnQuickMatching">
+                        <strong>🔗 จับคู่เลขมาตรา & ตัวบท</strong>
+                        <span>ฝึกจำมาตราสำคัญ 59–391</span>
+                    </button>
+                    <button type="button" class="quick-btn q-crimson" id="btnQuickWrong">
+                        <strong>🔁 ทบทวนข้อที่เคยผิด (<span id="quickWrongCount">0</span>)</strong>
+                        <span>เจาะจงแก้ไขจุดอ่อนซ้ำ</span>
+                    </button>
+                    <button type="button" class="quick-btn q-navy" id="btnQuickLock">
+                        <strong>🔒 เปิดโหมดล็อคแอป (กันปิดจอ)</strong>
+                        <span>เปิดจอค้าง + กู้คืนข้อสอบอัตโนมัติ</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="main-grid">
+                <!-- Custom Quiz Builder -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>⚙️ กำหนดชุดข้อสอบเอง (Custom Quiz Builder)</span>
+                    </div>
+
+                    <div class="form-group">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                            <label class="form-label" style="margin:0;">1. เลือกหมวดหมู่กฎหมายอาญา</label>
+                            <div style="display:flex; gap:10px;">
+                                <button type="button" class="link-btn" id="btnSelectOnlyMatch">เฉพาะหมวด 9 (จับคู่มาตรา)</button>
+                                <button type="button" class="link-btn" id="btnSelectAllCats">เลือกทั้งหมด</button>
+                                <button type="button" class="link-btn" id="btnClearAllCats">ล้างทั้งหมด</button>
+                            </div>
+                        </div>
+                        <div class="cat-list" id="categoryList"></div>
+                        <div style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;" id="selectedCatHint">เลือกไว้ 0 หมวด</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">2. เลือกโหมดการทำข้อสอบ</label>
+                        <div class="mode-grid">
+                            <label class="mode-card active" id="modeCardPractice">
+                                <input type="radio" name="quizMode" value="practice" checked>
+                                <strong>🎓 โหมดฝึกซ้อม (Practice)</strong>
+                                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">ตรวจคำตอบและแสดงคำอธิบายมาตราให้ทราบทันทีหลังเลือกตอบ</div>
+                            </label>
+                            <label class="mode-card" id="modeCardExam">
+                                <input type="radio" name="quizMode" value="exam">
+                                <strong>⏱️ โหมดจับเวลาสอบจริง (Timed Exam)</strong>
+                                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">จับเวลาถอยหลัง ทำรวดเดียวและตรวจคะแนนเมื่อส่งกระดาษคำตอบ</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="two-col form-group">
+                        <div>
+                            <label class="form-label" for="selectLimit">3. จำนวนข้อสอบ</label>
+                            <select id="selectLimit">
+                                <option value="20">20 ข้อ</option>
+                                <option value="50">50 ข้อ</option>
+                                <option value="70">70 ข้อ</option>
+                                <option value="100" selected>100 ข้อ</option>
+                                <option value="ALL">ทั้งหมดในหมวดที่เลือก</option>
+                            </select>
+                        </div>
+                        <div id="examMinutesBox" class="hidden">
+                            <label class="form-label" for="inputMinutes">เวลาสอบ (นาที)</label>
+                            <input type="number" id="inputMinutes" value="100" min="1" max="360">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="display:flex; flex-wrap:wrap; gap:16px; font-size:0.86rem;">
+                        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                            <input type="checkbox" id="chkShuffleQ" checked> สลับลำดับข้อสอบ (Shuffle Questions)
+                        </label>
+                        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                            <input type="checkbox" id="chkShuffleOpt"> สลับตัวเลือก ก-ง (Shuffle Options)
+                        </label>
+                    </div>
+
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;">
+                        <button type="button" class="btn btn-primary" style="flex:1;" id="btnStartCustom">▶️ เริ่มทำข้อสอบตามที่ตั้งค่า</button>
+                        <button type="button" class="btn btn-outline" id="btnStartWrongCustom">🔄 ทบทวนข้อที่ตอบผิด (<span id="btnWrongCountLabel">0</span>)</button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Category Accuracy & Manage Shortcut -->
+                <div>
+                    <div class="card">
+                        <div class="card-title">
+                            <span>📊 ความแม่นยำรายหมวด</span>
+                            <button type="button" class="link-btn" id="btnResetStats">ล้างสถิติ</button>
+                        </div>
+                        <div id="homeCatStats" style="display:flex; flex-direction:column; gap:10px;"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><span>🔍 ค้นหามาตรา & เพิ่มข้อสอบ</span></div>
+                        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
+                            ค้นหาข้อสอบตามเลขมาตรา (เช่น ม.59, ม.60, ม.288, ม.334) เพิ่มข้อสอบใหม่ หรือนำเข้า/ส่งออกไฟล์ JSON ได้ทันที
+                        </p>
+                        <button type="button" class="btn btn-outline" style="width:100%;" id="btnManageCard">จัดการคลังข้อสอบทั้งหมด</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: ACTIVE QUIZ ==================== -->
+        <section id="viewQuiz" class="hidden">
+            <div class="quiz-topbar">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <button type="button" class="btn btn-outline btn-sm" id="btnQuitQuiz">← ออก</button>
+                    <div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);" id="quizModeTitle">โหมดฝึกซ้อม</div>
+                        <div style="font-weight:800; font-size:0.98rem;">
+                            ข้อที่ <span id="qIndexText">1</span> จาก <span id="qTotalText">100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timer-pill" id="timerPill">
+                    ⏱️ <span id="timerLabel">เวลาที่ใช้:</span> <span id="timerDisplay">00:00</span>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline btn-sm" id="btnLockQuiz">🔓 ปลดล็อค</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnOpenNav">▦ ผังข้อสอบ (<span id="qAnsweredText">0</span>/<span id="qTotalText2">100</span>)</button>
+                    <button type="button" class="btn btn-success btn-sm" id="btnSubmitQuiz">✓ ส่งคำตอบ</button>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="quizProgressFill" style="width: 1%;"></div>
+            </div>
+
+            <div class="card">
+                <div class="q-meta">
+                    <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                        <span class="badge badge-cat" id="qCatBadge">หมวดหมู่</span>
+                        <span class="badge badge-sec" id="qSecBadge">มาตรา</span>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnFlagQ">🔖 ปักธงทบทวน</button>
+                </div>
+
+                <div class="q-text" id="qPromptText">โจทย์คำถาม</div>
+                <div class="options-stack" id="qOptionsContainer"></div>
+
+                <div class="exp-box hidden" id="qExpContainer">
+                    <div style="font-weight:800; margin-bottom:4px;" id="qExpStatus">เฉลย</div>
+                    <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;" id="qExpSec">หลักกฎหมาย</div>
+                    <div style="font-size:0.9rem; line-height:1.6;" id="qExpDetail">คำอธิบาย</div>
+                </div>
+            </div>
+
+            <div class="quiz-nav-footer">
+                <button type="button" class="btn btn-outline" id="btnPrevQ">← ข้อก่อนหน้า</button>
+                <span style="font-size:0.76rem; color:var(--text-muted);">คีย์ลัด: 1-4 หรือ ก-ง เลือกตอบ • ลูกศรซ้าย/ขวา เปลี่ยนข้อ</span>
+                <button type="button" class="btn btn-primary" id="btnNextQ">ข้อถัดไป →</button>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: RESULTS ==================== -->
+        <section id="viewResults" class="hidden">
+            <div class="card" style="text-align:center;">
+                <div style="font-weight:800; letter-spacing:0.08em; color:var(--gold); font-size:0.95rem;">TEST 41216</div>
+                <h2 style="font-size:1.35rem; font-weight:800; margin:4px 0;">สรุปผลการทำข้อสอบประมวลกฎหมายอาญา</h2>
+                <p style="font-size:0.8rem; color:var(--text-muted);">ชุดวิชา 41216 กฎหมายอาญา (มสธ.) • เกณฑ์ผ่านมาตรฐาน 60%</p>
+
+                <div class="score-grid">
+                    <div class="kpi-box">
+                        <div class="kpi-label">คะแนนที่ได้</div>
+                        <div class="kpi-val" id="resScore">0 / 0</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label">คิดเป็นร้อยละ</div>
+                        <div class="kpi-val" style="color:var(--gold);" id="resPercent">0%</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label">ผลการประเมิน</div>
+                        <div class="kpi-val" style="font-size:1.05rem; padding-top:6px;" id="resGrade">-</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label">เวลาที่ใช้สอบ</div>
+                        <div class="kpi-val" id="resTime">00:00</div>
+                    </div>
+                </div>
+
+                <div style="text-align:left; margin-top:16px;">
+                    <div style="font-weight:800; font-size:0.92rem; margin-bottom:6px;">ตารางวิเคราะห์คะแนนแยกตามหมวดหมู่</div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>หมวดหมู่กฎหมายอาญา</th>
+                                    <th style="text-align:center;">ถูก / ทั้งหมด</th>
+                                    <th style="text-align:right;">ร้อยละ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resCatTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="no-print" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px;">
+                    <button type="button" class="btn btn-primary" id="btnResHome">🏠 กลับหน้าหลัก</button>
+                    <button type="button" class="btn btn-danger" id="btnResRetryWrong">🔄 ทำซ้ำเฉพาะข้อที่ผิดในชุดนี้</button>
+                    <button type="button" class="btn btn-outline" id="btnResPrint">🖨️ พิมพ์ / บันทึก PDF</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span>📝 เฉลยและคำอธิบายมาตราอย่างละเอียด</span>
+                    <div class="no-print" style="display:flex; gap:6px;">
+                        <button type="button" class="btn btn-primary btn-sm" id="btnFilterAll">ทั้งหมด</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="btnFilterWrong">เฉพาะข้อที่ผิด</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="btnFilterFlag">ข้อที่ปักธง</button>
+                    </div>
+                </div>
+                <div id="resReviewContainer"></div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: MANAGE QUESTION BANK ==================== -->
+        <section id="viewManage" class="hidden">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+                <div>
+                    <h2 style="font-size:1.25rem; font-weight:800;">📚 คลังข้อสอบทั้งหมด & จัดการข้อมูล</h2>
+                    <p style="font-size:0.82rem; color:var(--text-muted);">ค้นหาตามเลขมาตรา เพิ่มข้อสอบใหม่ หรือนำเข้า/ส่งออกไฟล์ JSON</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btnManageBack">← กลับหน้าหลัก</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span>รายการข้อสอบ (<span id="manageCount">0</span> ข้อ)</span>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px; width:100%; max-width:560px;">
+                        <select id="manageCatSelect" style="flex:1; min-width:180px;"></select>
+                        <input type="text" id="manageSearchInput" placeholder="🔍 ค้นหาเลขมาตรา (เช่น ม.60, เจตนา)..." style="flex:1; min-width:180px;">
+                    </div>
+                </div>
+                <div id="manageListContainer" style="max-height:420px; overflow-y:auto; border:1px solid var(--border-color); border-radius:12px;"></div>
+            </div>
+
+            <div class="two-col">
+                <div class="card">
+                    <div class="card-title"><span>➕ เพิ่มข้อสอบใหม่รายข้อ</span></div>
+                    <div class="form-group">
+                        <label class="form-label">หมวดหมู่</label>
+                        <select id="addQCat"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">เลขมาตรา</label>
+                        <input type="text" id="addQSec" placeholder="เช่น มาตรา 59 วรรคสอง">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">คำถาม / โจทย์</label>
+                        <textarea id="addQPrompt" rows="2" placeholder="พิมพ์คำถาม..."></textarea>
+                    </div>
+                    <div class="two-col form-group">
+                        <input type="text" id="addQOpt0" placeholder="ตัวเลือก ก.">
+                        <input type="text" id="addQOpt1" placeholder="ตัวเลือก ข.">
+                        <input type="text" id="addQOpt2" placeholder="ตัวเลือก ค.">
+                        <input type="text" id="addQOpt3" placeholder="ตัวเลือก ง.">
+                    </div>
+                    <div class="two-col form-group">
+                        <div>
+                            <label class="form-label">ข้อที่ถูก</label>
+                            <select id="addQAns">
+                                <option value="0">ก.</option>
+                                <option value="1">ข.</option>
+                                <option value="2">ค.</option>
+                                <option value="3">ง.</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">คำอธิบายเฉลย</label>
+                            <input type="text" id="addQExp" placeholder="อธิบายหลักกฎหมาย...">
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-success" style="width:100%;" id="btnAddQuestion">💾 บันทึกข้อสอบใหม่</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span>📤 นำเข้า / ส่งออกคลังข้อสอบ (JSON)</span></div>
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+                        สำรองข้อมูลเป็นไฟล์ JSON เพื่อเก็บไว้ในเครื่อง หรือวางข้อมูล JSON เพื่อนำเข้าข้อสอบเพิ่มเติม
+                    </p>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                        <button type="button" class="btn btn-primary btn-sm" id="btnExportJson">📥 ส่งออกไฟล์ JSON</button>
+                        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                            📂 เลือกไฟล์ JSON
+                            <input type="file" id="inputImportFile" accept=".json,.txt" class="hidden">
+                        </label>
+                    </div>
+                    <textarea id="txtImportJson" rows="4" placeholder='วางข้อมูล JSON รูปแบบ [{"category":"...","section":"ม.59","question":"...","options":["ก","ข","ค","ง"],"answer":0,"explanation":"..."}]'></textarea>
+                    <div style="display:flex; gap:8px; margin-top:10px;">
+                        <button type="button" class="btn btn-success btn-sm" style="flex:1;" id="btnImportJson">นำเข้าจากข้อความ</button>
+                        <button type="button" class="btn btn-danger btn-sm" id="btnResetBank">♻️ คืนค่าเริ่มต้น</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODALS ==================== -->
+    <div class="modal-backdrop hidden" id="navModal">
+        <div class="modal-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>ผังข้อสอบ (แตะเพื่อกระโดดไปยังข้อที่ต้องการ)</strong>
+                <button type="button" class="btn btn-outline btn-sm" id="btnCloseNav">✕</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.75rem; color:var(--text-muted); margin-top:8px;">
+                <span>🟩 ตอบถูก / ตอบแล้ว</span>
+                <span>🟥 ตอบผิด</span>
+                <span>🟨 ปักธงไว้</span>
+            </div>
+            <div class="nav-grid" id="navGrid"></div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="confirmModal">
+        <div class="modal-panel" style="max-width:420px;">
+            <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:8px;" id="confirmTitle">ยืนยัน</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;" id="confirmMsg"></p>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnConfirmCancel">ยกเลิก</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnConfirmOk">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <footer class="app-footer no-print">
+        <strong>TEST 41216</strong> • ระบบติวสอบประมวลกฎหมายอาญา ชุดวิชา 41216 (มสธ.) • ทำงานได้ 100% แบบ Self-Contained ทั้งออนไลน์และออฟไลน์
+    </footer>
+
+    <!-- ==================== EMBEDDED VANILLA JS & QUESTION BANK ==================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            var CAT_1 = "หมวด 1: หลักทั่วไปและการใช้กฎหมายอาญา (ม.2-11, 18, 95-100)";
+            var CAT_2 = "หมวด 2: ความรับผิดทางอาญา (ม.59-64)";
+            var CAT_3 = "หมวด 3: เหตุยกเว้นความผิด เหตุยกเว้นโทษ และเหตุลดโทษ (ม.65-79)";
+            var CAT_4 = "หมวด 4: การพยายามกระทำความผิด (ม.80-82)";
+            var CAT_5 = "หมวด 5: ตัวการ ผู้ใช้ ผู้สนับสนุน และกรรมเดียว/หลายกรรม (ม.83-91)";
+            var CAT_6 = "หมวด 6: ความผิดต่อชีวิต ร่างกาย เสรีภาพ ชื่อเสียง และเพศ (ม.276-333)";
+            var CAT_7 = "หมวด 7: ความผิดเกี่ยวกับทรัพย์ (ม.334-366)";
+            var CAT_8 = "หมวด 8: ความผิดเกี่ยวกับเจ้าพนักงาน การยุติธรรม เอกสาร และลหุโทษ";
+            var CAT_9 = "หมวด 9: การจับคู่เลขมาตรากับตัวบทและหลักกฎหมาย";
+
+            var EMBEDDED_QUESTIONS = [
+                // --- หมวด 1 ---
+                { id: 1, category: CAT_1, section: "มาตรา 2 วรรคหนึ่ง", question: "หลัก 'ไม่มีความผิด ไม่มีโทษ โดยไม่มีกฎหมาย' (Nullum crimen, nulla poena sine lege) บัญญัติไว้ในประมวลกฎหมายอาญามาตราใด?", options: ["มาตรา 2 วรรคหนึ่ง", "มาตรา 3", "มาตรา 4", "มาตรา 59"], answer: 0, explanation: "มาตรา 2 วรรคหนึ่ง บัญญัติว่า บุคคลจักต้องรับโทษในทางอาญาต่อเมื่อได้กระทำการอันกฎหมายที่ใช้ในขณะกระทำนั้นบัญญัติเป็นความผิดและกำหนดโทษไว้" },
+                { id: 2, category: CAT_1, section: "มาตรา 2 วรรคสอง", question: "หากภายหลังการกระทำความผิด มีกฎหมายบัญญัติใหม่ว่าการกระทำเช่นนั้นไม่เป็นความผิดต่อไป จะมีผลทางกฎหมายอย่างไร?", options: ["ผู้กระทำยังคงต้องรับโทษตามกฎหมายเดิม", "ให้ผู้ที่ได้กระทำการนั้นพ้นจากการเป็นผู้กระทำความผิด และถ้าได้มีคำพิพากษาถึงที่สุดให้ลงโทษแล้ว ก็ให้ถือว่าผู้นั้นไม่เคยต้องคำพิพากษานั้นเลย", "ให้ลดโทษลงกึ่งหนึ่ง", "ให้รอการลงโทษไว้ 2 ปี"], answer: 1, explanation: "มาตรา 2 วรรคสอง ให้ยกเลิกความผิดย้อนหลังเป็นคุณแก่ผู้กระทำ หากยังรับโทษอยู่ก็ให้การลงโทษนั้นสิ้นสุดลง" },
+                { id: 3, category: CAT_1, section: "มาตรา 3", question: "กฎหมายที่ใช้ในขณะกระทำความผิดแตกต่างกับกฎหมายที่ใช้ในภายหลังการกระทำความผิด ศาลต้องใช้กฎหมายใดบังคับแก่ผู้กระทำความผิด?", options: ["ใช้กฎหมายในขณะกระทำความผิดเสมอ", "ใช้กฎหมายฉบับใหม่เสมอ", "ใช้กฎหมายในส่วนที่เป็นคุณแก่ผู้กระทำความผิด ไม่ว่าในทางใด", "ให้จำเลยเป็นฝ่ายเลือก"], answer: 2, explanation: "มาตรา 3 บัญญัติให้ใช้กฎหมายในส่วนที่เป็นคุณแก่ผู้กระทำความผิด ไม่ว่าในทางใด เว้นแต่คดีถึงที่สุดแล้ว" },
+                { id: 4, category: CAT_1, section: "มาตรา 4 วรรคสอง", question: "การกระทำความผิดในเรือไทยหรืออากาศยานไทย ไม่ว่าจะอยู่ ณ ที่ใด ให้ถือว่าอย่างไร?", options: ["กระทำความผิดนอกราชอาณาจักร", "กระทำความผิดในราชอาณาจักร", "ต้องขออนุญาตประเทศเจ้าของน่านน้ำก่อน", "ขึ้นอยู่กับสัญชาติของผู้กระทำ"], answer: 1, explanation: "มาตรา 4 วรรคสอง การกระทำความผิดในเรือไทยหรืออากาศยานไทย ไม่ว่าจะอยู่ ณ ที่ใด ให้ถือว่ากระทำความผิดในราชอาณาจักร" },
+                { id: 5, category: CAT_1, section: "มาตรา 5", question: "ผู้ร้ายยิงปืนจากฝั่งประเทศเพื่อนบ้านข้ามมาถูกคนในฝั่งไทยถึงแก่ความตาย ถือว่าความผิดเกิดขึ้นที่ใด?", options: ["นอกราชอาณาจักรทั้งหมด", "กระทำความผิดในราชอาณาจักร เพราะผลแห่งการกระทำเกิดขึ้นในราชอาณาจักร", "ต้องส่งผู้ร้ายข้ามแดนอย่างเดียว", "ไม่มีความผิดในไทย"], answer: 1, explanation: "มาตรา 5 วรรคหนึ่ง ความผิดใดที่การกระทำแม้จะได้กระทำนอกราชอาณาจักร แต่ผลแห่งการกระทำได้เกิดขึ้นในราชอาณาจักร ให้ถือว่าความผิดนั้นได้กระทำในราชอาณาจักร" },
+                { id: 6, category: CAT_1, section: "มาตรา 7", question: "ความผิดฐานปลอมแปลงเงินตราหรือความผิดเกี่ยวกับการก่อการร้าย แม้กระทำนอกราชอาณาจักรไทย ผู้กระทำต้องรับโทษในราชอาณาจักรตามหลักใด?", options: ["หลักดินแดน", "หลักสากล (Universal Principle)", "หลักสัญชาติ", "หลักคุ้มครองผู้เยาว์"], answer: 1, explanation: "มาตรา 7 กำหนดความผิดสากลร้ายแรง เช่น ความมั่นคง ก่อการร้าย ปลอมเงินตรา ซึ่งไม่ว่าใครทำที่ใดในโลกต้องรับโทษในราชอาณาจักร" },
+                { id: 7, category: CAT_1, section: "มาตรา 8", question: "คนไทยไปลักทรัพย์ของคนต่างชาติในประเทศญี่ปุ่น แล้วเดินทางกลับประเทศไทย ศาลไทยจะลงโทษคนไทยผู้นั้นได้เมื่อใด?", options: ["ลงโทษได้ทันทีโดยไม่ต้องมีคำร้อง", "ลงโทษไม่ได้เพราะเกิดนอกประเทศ", "ผู้เสียหายได้ร้องขอให้ลงโทษ", "ต้องรอให้ศาลญี่ปุ่นพิพากษาก่อน"], answer: 2, explanation: "มาตรา 8 (ก) ผู้กระทำความผิดเป็นคนไทย และรัฐบาลแห่งประเทศที่ความผิดได้เกิดขึ้นหรือผู้เสียหายได้ร้องขอให้ลงโทษ" },
+                { id: 8, category: CAT_1, section: "มาตรา 9", question: "เจ้าพนักงานของรัฐบาลไทยไปกระทำความผิดต่อตำแหน่งหน้าที่ราชการในสถานทูตไทยในต่างประเทศ ต้องรับโทษในราชอาณาจักรตามมาตราใด?", options: ["มาตรา 6", "มาตรา 9", "มาตรา 10", "มาตรา 11"], answer: 1, explanation: "มาตรา 9 เจ้าพนักงานของรัฐบาลไทยกระทำความผิดตามที่บัญญัติไว้ในมาตรา 147 ถึงมาตรา 166 และมาตรา 200 ถึงมาตรา 205 นอกราชอาณาจักร ต้องรับโทษในราชอาณาจักร" },
+                { id: 9, category: CAT_1, section: "มาตรา 18", question: "โทษสำหรับลงแก่ผู้กระทำความผิดตามประมวลกฎหมายอาญา มาตรา 18 มีกี่สถาน อะไรบ้าง?", options: ["4 สถาน คือ ประหารชีวิต จำคุก ปรับ ริบทรัพย์สิน", "5 สถาน คือ ประหารชีวิต จำคุก กักขัง ปรับ ริบทรัพย์สิน", "5 สถาน คือ ประหารชีวิต จำคุก คุมประพฤติ ปรับ ภาคทัณฑ์", "6 สถาน คือ ประหารชีวิต จำคุก กักกัน กักขัง ปรับ ริบทรัพย์สิน"], answer: 1, explanation: "มาตรา 18 โทษสำหรับลงแก่ผู้กระทำความผิดมี 5 สถาน คือ (1) ประหารชีวิต (2) จำคุก (3) กักขัง (4) ปรับ (5) ริบทรัพย์สิน (ส่วนกักกันเป็นวิธีการเพื่อความปลอดภัย)" },
+                { id: 10, category: CAT_1, section: "มาตรา 56", question: "ศาลอาจรอการกำหนดโทษหรือรอการลงโทษจำคุกแก่ผู้กระทำความผิดได้ เมื่อศาลจะลงโทษจำคุกไม่เกินกี่ปี?", options: ["ไม่เกิน 1 ปี", "ไม่เกิน 2 ปี", "ไม่เกิน 3 ปี", "ไม่เกิน 5 ปี"], answer: 3, explanation: "มาตรา 56 (แก้ไขเพิ่มเติม) ผู้ใดกระทำความผิดซึ่งมีโทษจำคุก และในคดีนั้นศาลจะลงโทษจำคุกไม่เกินห้าปี ศาลอาจรอการกำหนดโทษหรือรอการลงโทษไว้ได้" },
+                { id: 11, category: CAT_1, section: "มาตรา 95", question: "ความผิดที่มีระวางโทษประหารชีวิต จำคุกตลอดชีวิต หรือจำคุกยี่สิบปี ถ้ามิได้ฟ้องและได้ตัวผู้กระทำความผิดมายังศาลภายในกี่ปี เป็นอันขาดอายุความ?", options: ["10 ปี", "15 ปี", "20 ปี", "30 ปี"], answer: 2, explanation: "มาตรา 95 (1) กำหนดอายุความฟ้องคดีอาญาไว้ 20 ปี สำหรับความผิดต้องระวางโทษประหารชีวิต จำคุกตลอดชีวิต หรือจำคุกยี่สิบปี" },
+                { id: 12, category: CAT_1, section: "มาตรา 96", question: "ความผิดอันยอมความได้ ถ้าผู้เสียหายมิได้ร้องทุกข์ภายในกี่เดือนนับแต่วันที่รู้เรื่องความผิดและรู้ตัวผู้กระทำความผิด เป็นอันขาดอายุความ?", options: ["1 เดือน", "3 เดือน", "6 เดือน", "1 ปี"], answer: 1, explanation: "มาตรา 96 บัญญัติอายุความร้องทุกข์ในความผิดอันยอมความได้ไว้ 3 เดือน นับแต่วันที่รู้เรื่องความผิดและรู้ตัวผู้กระทำความผิด" },
+
+                // --- หมวด 2 ---
+                { id: 13, category: CAT_2, section: "มาตรา 59 วรรคหนึ่ง", question: "บุคคลจะต้องรับผิดในทางอาญาก็ต่อเมื่อได้กระทำโดยเจตนา เว้นแต่กรณีใด?", options: ["กระทำโดยสำคัญผิด", "จะได้กระทำโดยประมาทในกรณีที่กฎหมายบัญญัติให้ต้องรับผิดเมื่อได้กระทำโดยประมาท หรือเมื่อกฎหมายบัญญัติไว้โดยแจ้งชัดให้ต้องรับผิดแม้ได้กระทำโดยไม่มีเจตนา", "กระทำด้วยความจำเป็น", "กระทำตามคำสั่ง"], answer: 1, explanation: "มาตรา 59 วรรคหนึ่ง วางหลักทั่วไปว่าต้องรับผิดเมื่อกระทำโดยเจตนา ยกเว้นประมาท (ที่มีกฎหมายบัญญัติ) และความผิดเด็ดขาด (Strict Liability)" },
+                { id: 14, category: CAT_2, section: "มาตรา 59 วรรคสอง", question: "องค์ประกอบของ 'การกระทำโดยเจตนา' ตามมาตรา 59 วรรคสอง คือข้อใด?", options: ["กระทำโดยรู้สำนึกในการที่กระทำ และในขณะเดียวกันผู้กระทำประสงค์ต่อผล หรือย่อมเล็งเห็นผลของการกระทำนั้น", "กระทำโดยปราศจากความระมัดระวัง", "กระทำโดยพลาดไปถูกบุคคลอื่น", "กระทำโดยไม่รู้ข้อเท็จจริง"], answer: 0, explanation: "มาตรา 59 วรรคสอง แบ่งเจตนาออกเป็น 2 ประเภท คือ เจตนาประสงค์ต่อผล และเจตนาย่อมเล็งเห็นผล" },
+                { id: 15, category: CAT_2, section: "มาตรา 59 วรรคสอง", question: "นายดำขว้างระเบิดมือเข้าไปในงานเลี้ยงที่มีคนอยู่ 30 คน เพื่อหวังฆ่านายแดงเพียงคนเดียว แต่สะเก็ดระเบิดถูกนายขาวตายด้วย นายดำมีความผิดฐานฆ่านายขาวอย่างไร?", options: ["ฆ่าคนตายโดยประมาท", "ฆ่าคนตายโดยไม่เจตนา", "ฆ่าคนตายโดยเจตนาย่อมเล็งเห็นผล", "ไม่ต้องรับผิดต่อนายขาว"], answer: 2, explanation: "การขว้างระเบิดในกลุ่มคนจำนวนมาก ย่อมเล็งเห็นผลได้แน่นอนว่าสะเก็ดระเบิดจะถูกผู้อื่นถึงแก่ความตาย จึงเป็นเจตนาย่อมเล็งเห็นผลตามมาตรา 59 วรรคสอง" },
+                { id: 16, category: CAT_2, section: "มาตรา 59 วรรคสาม", question: "ถ้าผู้กระทำมิได้รู้ข้อเท็จจริงอันเป็นองค์ประกอบของความผิด จะถือว่าผู้กระทำประสงค์ต่อผลหรือย่อมเล็งเห็นผลของการนั้นมิได้ เช่น ก. หยิบร่มของ ข. กลับบ้านเพราะคิดว่าเป็นร่มของตน ก. ผิดฐานลักทรัพย์หรือไม่?", options: ["ผิดฐานลักทรัพย์โดยประมาท", "ไม่ผิดฐานลักทรัพย์ เพราะไม่รู้ข้อเท็จจริงว่าเป็นทรัพย์ของผู้อื่น จึงขาดเจตนา", "ผิดฐานยักยอกทรัพย์", "ผิดฐานลักทรัพย์โดยสำคัญผิด"], answer: 1, explanation: "ตามมาตรา 59 วรรคสาม เมื่อ ก. ไม่รู้ว่าร่มเป็นของผู้อื่น จึงขาดองค์ประกอบภายนอกและขาดเจตนาลักทรัพย์" },
+                { id: 17, category: CAT_2, section: "มาตรา 59 วรรคสี่", question: "ข้อใดคือคำนิยามของ 'กระทำโดยประมาท' ตามมาตรา 59 วรรคสี่?", options: ["กระทำความผิดมิใช่โดยเจตนา แต่กระทำโดยปราศจากความระมัดระวังซึ่งบุคคลในภาวะเช่นนั้นจักต้องมีตามวิสัยและพฤติการณ์ และผู้กระทำอาจใช้ความระมัดระวังเช่นว่านั้นได้ แต่หาได้ใช้ให้เพียงพอไม่", "กระทำโดยไม่รู้กฎหมาย", "กระทำโดยเจตนาทำร้ายแต่ผลเกินเลยไป", "กระทำโดยละเมอหรือเป็นลมบ้าหมู"], answer: 0, explanation: "มาตรา 59 วรรคสี่ บัญญัติหลักเกณฑ์ความประมาทโดยเทียบกับวิญญูชนในภาวะ วิสัย และพฤติการณ์เดียวกัน" },
+                { id: 18, category: CAT_2, section: "มาตรา 59 วรรคท้าย", question: "การกระทำของมารดาที่ไม่ยอมให้นมและอาหารแก่ทารกแรกเกิดของตนจนทารกถึงแก่ความตาย เป็นการกระทำลักษณะใดตามมาตรา 59 วรรคท้าย?", options: ["การละเว้นการกระทำทั่วไป", "การงดเว้นการที่จักต้องกระทำเพื่อป้องกันผลนั้น (หน้าที่โดยเฉพาะ)", "ไม่มีการกระทำเพราะอยู่นิ่งเฉย", "ประมาทเลินเล่อ"], answer: 1, explanation: "มาตรา 59 วรรคท้าย มารดามีหน้าที่ตามกฎหมายในการเลี้ยงดูบุตร การงดเว้นไม่ให้นมจึงถือเป็นการกระทำฐานฆ่าบุตรโดยเจตนา" },
+                { id: 19, category: CAT_2, section: "มาตรา 60", question: "นายเอกยิงปืนหมายจะฆ่านายโท กระสุนพลาดไปถูกนายตรีที่ยืนอยู่ใกล้เคียงถึงแก่ความตาย นายเอกต้องรับผิดต่อนายตรีตามหลักกฎหมายใด?", options: ["สำคัญผิดในตัวบุคคล (มาตรา 61)", "กระทำโดยพลาด (มาตรา 60) ถือว่านายเอกกระทำโดยเจตนาแก่นายตรี", "ประมาทเป็นเหตุให้คนตาย (มาตรา 291)", "ฆ่าคนตายโดยไม่เจตนา (มาตรา 290)"], answer: 1, explanation: "มาตรา 60 ผู้ใดเจตนาที่จะกระทำต่อบุคคลหนึ่ง แต่ผลของการกระทำเกิดแก่อีกบุคคลหนึ่งโดยพลาดไป ให้ถือว่าผู้นั้นได้กระทำโดยเจตนาแก่บุคคลซึ่งได้รับผลร้ายจากการกระทำนั้น" },
+                { id: 20, category: CAT_2, section: "มาตรา 61", question: "นายเสือดักซุ่มยิงนายสิงห์ในความมืด เห็นนายกระทิงเดินมาคิดว่าเป็นนายสิงห์จึงยิงนายกระทิงตาย กรณีนี้ตรงกับมาตราใด?", options: ["กระทำโดยพลาด (มาตรา 60)", "สำคัญผิดในตัวบุคคล (มาตรา 61) ยกขึ้นเป็นข้อแก้ตัวว่ามิได้กระทำโดยเจตนาไม่ได้", "สำคัญผิดในข้อเท็จจริง (มาตรา 62)", "ป้องกันโดยสำคัญผิด (มาตรา 68 ประกอบมาตรา 62)"], answer: 1, explanation: "มาตรา 61 ผู้ใดเจตนาจะกระทำต่อบุคคลหนึ่ง แต่ได้กระทำต่ออีกบุคคลหนึ่งโดยสำคัญผิด ผู้นั้นจะยกเอาความสำคัญผิดเป็นข้อแก้ตัวว่ามิได้กระทำโดยเจตนาหาได้ไม่" },
+                { id: 21, category: CAT_2, section: "มาตรา 62 วรรคแรก", question: "นาย ก. เห็นเพื่อนถือปืนปลอมมาจี้เล่นคิดว่าเป็นปืนจริงและจะยิงตน จึงยิงสวนไปถูกเพื่อนตาย นาย ก. มีความรับผิดอย่างไร?", options: ["ผิดฐานฆ่าคนตายโดยเจตนาเต็มอัตรา", "ไม่ผิดฐานฆ่าคนตายโดยเจตนา เพราะเป็นการป้องกันโดยชอบด้วยกฎหมายโดยสำคัญผิดในข้อเท็จจริง (มาตรา 62 ประกอบมาตรา 68)", "ผิดฐานฆ่าคนตายโดยไม่เจตนา", "ผิดฐานประมาทเท่านั้น"], answer: 1, explanation: "มาตรา 62 วรรคแรก ข้อเท็จจริงใดถ้ามีอยู่จริงจะทำให้การกระทำไม่เป็นความผิด แม้ข้อเท็จจริงนั้นจะไม่มีอยู่จริง แต่ผู้กระทำสำคัญผิดว่ามีอยู่จริง ผู้กระทำย่อมไม่มีความผิด" },
+                { id: 22, category: CAT_2, section: "มาตรา 62 วรรคท้าย", question: "นายแดงฆ่านายดำตาย โดยนายแดงไม่รู้เลยว่านายดำเป็นบิดาแท้ๆ ของตนที่พลัดพรากกันตั้งแต่เด็ก นายแดงต้องรับผิดฐานใด?", options: ["ฆ่าบุพการี (มาตรา 289 (1))", "ฆ่าผู้อื่นธรรมดา (มาตรา 288) เพราะไม่รู้ข้อเท็จจริงที่ทำให้ต้องรับโทษหนักขึ้น", "ฆ่าคนตายโดยไม่เจตนา", "ไม่ต้องรับโทษ"], answer: 1, explanation: "มาตรา 62 วรรคท้าย บุคคลจะต้องรับโทษหนักขึ้นโดยอาศัยข้อเท็จจริงใด บุคคลนั้นจะต้องได้รู้ข้อเท็จจริงนั้น" },
+                { id: 23, category: CAT_2, section: "มาตรา 63", question: "นาย ก. ตบหน้านาย ข. เบาๆ แต่นาย ข. เป็นโรคเส้นเลือดในสมองโป่งพองอยู่เดิม ทำให้เส้นเลือดแตกตาย ผลแห่งความตายเป็นผลธรรมดาตามมาตรา 63 หรือไม่?", options: ["เป็นผลธรรมดา เพราะผลธรรมดาต้องคำนึงถึงสภาพร่างกายของผู้ถูกกระทำที่มีอยู่เดิมด้วย", "ไม่เป็นผลธรรมดาเพราะตบเบาๆ", "เป็นเหตุแทรกแซงที่คาดหมายไม่ได้", "ผิดฐานฆ่าคนตายโดยเจตนา"], answer: 0, explanation: "มาตรา 63 หลักผลธรรมดารวมถึงผลที่เกิดจากสภาพร่างกายหรือโรคประจำตัวของผู้เสียหายที่มีอยู่ก่อนแล้ว นาย ก. จึงผิดฐานทำร้ายผู้อื่นจนเป็นเหตุให้ถึงแก่ความตาย (ม.290)" },
+                { id: 24, category: CAT_2, section: "มาตรา 64", question: "ชาวต่างชาติเดินทางมาไทยและสูบบุหรี่ไฟฟ้าหรือลักทรัพย์โดยอ้างว่าไม่รู้กฎหมายไทย ข้ออ้างนี้ฟังขึ้นหรือไม่?", options: ["ฟังขึ้นและพ้นผิดทันที", "ฟังไม่ขึ้น เพราะบุคคลจะแก้ตัวว่าไม่รู้กฎหมายเพื่อให้พ้นจากความรับผิดในทางอาญาไม่ได้ (มาตรา 64)", "ยกเว้นให้เฉพาะชาวต่างชาติ", "ลดโทษให้กึ่งหนึ่งเสมอ"], answer: 1, explanation: "มาตรา 64 บุคคลจะแก้ตัวว่าไม่รู้กฎหมายเพื่อให้พ้นจากความรับผิดในทางอาญาไม่ได้ แต่ถ้าศาลเห็นว่าตามสภาพและพฤติการณ์ผู้กระทำอาจจะไม่รู้ว่ากฎหมายบัญญัติว่าการกระทำนั้นเป็นความผิด ศาลอาจอนุญาตให้แสดงพยานหลักฐานต่อศาล และถ้าศาลเชื่อว่าผู้กระทำไม่รู้ว่ากฎหมายบัญญัติไว้เช่นนั้น ศาลจะลงโทษน้อยกว่าที่กฎหมายกำหนดไว้สำหรับความผิดนั้นเพียงใดก็ได้" },
+
+                // --- หมวด 3 ---
+                { id: 25, category: CAT_3, section: "มาตรา 65", question: "ผู้ใดกระทำความผิดในขณะไม่สามารถรู้ผิดชอบ หรือไม่สามารถบังคับตนเองได้เพราะมีจิตบกพร่อง โรคจิต หรือจิตฟั่นเฟือน ผู้นั้นได้รับผลทางกฎหมายอย่างไร?", options: ["เป็นเหตุยกเว้นความผิด", "เป็นเหตุยกเว้นโทษ (ผู้นั้นไม่ต้องรับโทษสำหรับความผิดนั้น)", "ต้องรับโทษเต็มอัตรา", "เป็นเหตุบรรเทาโทษเท่านั้น"], answer: 1, explanation: "มาตรา 65 วรรคหนึ่ง เป็นเหตุยกเว้นโทษ คือการกระทำยังเป็นความผิด แต่ผู้กระทำไม่ต้องรับโทษ" },
+                { id: 26, category: CAT_3, section: "มาตรา 66", question: "ความมึนเมาเพราะเสพสุราหรือสิ่งเมาอย่างอื่น จะยกขึ้นเป็นข้อแก้ตัวตามมาตรา 65 ได้ในกรณีใด?", options: ["เสพสุราเองจนเมามายขาดสติ", "ความมึนเมานั้นได้เกิดโดยผู้เสพไม่รู้ว่าสิ่งนั้นจะทำให้มึนเมา หรือได้เสพโดยถูกขืนใจให้เสพ และได้กระทำความผิดในขณะไม่สามารถรู้ผิดชอบหรือไม่สามารถบังคับตนเองได้", "ดื่มในงานเลี้ยงสังสรรค์", "อ้างได้ทุกกรณีถ้าเมาจริง"], answer: 1, explanation: "มาตรา 66 ยกเว้นโทษเฉพาะกรณีไม่รู้ว่าสิ่งนั้นทำให้มึนเมา (เช่น ถูกแอบผสมยา) หรือถูกขืนใจให้เสพเท่านั้น" },
+                { id: 27, category: CAT_3, section: "มาตรา 67", question: "ผู้ใดกระทำความผิดด้วยความจำเป็น เพราะอยู่ในที่บังคับ หรือเพื่อให้ตนเองหรือผู้อื่นพ้นจากภยันตรายที่ใกล้จะถึงและไม่สามารถหลีกเลี่ยงให้พ้นโดยวิธีอื่นใดได้ ผลทางกฎหมายคือข้อใด?", options: ["เป็นเหตุยกเว้นความผิด", "เป็นเหตุยกเว้นโทษ (ผู้นั้นไม่ต้องรับโทษ)", "ต้องรับโทษกึ่งหนึ่ง", "เป็นเหตุลดโทษ"], answer: 1, explanation: "มาตรา 67 การกระทำด้วยความจำเป็นเป็นเหตุยกเว้นโทษ (ผู้กระทำไม่ต้องรับโทษ แต่การกระทำยังคงเป็นความผิดอาญา)" },
+                { id: 28, category: CAT_3, section: "มาตรา 68", question: "การป้องกันโดยชอบด้วยกฎหมายตามมาตรา 68 มีผลทางกฎหมายอย่างไร?", options: ["ผู้กระทำไม่มีความผิด (เป็นเหตุยกเว้นความผิด)", "มีความผิดแต่ไม่ต้องรับโทษ", "ศาลจะลงโทษน้อยเพียงใดก็ได้", "ต้องรับโทษ 2 ใน 3"], answer: 0, explanation: "มาตรา 68 ผู้ใดจำต้องกระทำการใดเพื่อป้องกันสิทธิของตนหรือของผู้อื่นให้พ้นภยันตรายซึ่งเกิดจากการประทุษร้ายอันละเมิดต่อกฎหมาย และเป็นภยันตรายที่ใกล้จะถึง ถ้าได้กระทำพอสมควรแก่เหตุ การกระทำนั้นเป็นการป้องกันโดยชอบด้วยกฎหมาย ผู้นั้นไม่มีความผิด" },
+                { id: 29, category: CAT_3, section: "มาตรา 69", question: "ในกรณีป้องกันเกินสมควรแก่เหตุ หรือเกินกว่ากรณีแห่งความจำเป็น ศาลจะลงโทษน้อยกว่าที่กฎหมายกำหนดไว้เพียงใดก็ได้ แต่ถ้าการกระทำนั้นเกิดขึ้นเพราะความตื่นเต้น ความตกใจ หรือความกลัว ศาลจะดำเนินการอย่างไรได้?", options: ["ต้องลงโทษจำคุกอย่างน้อย 1 ปี", "ศาลจะไม่ลงโทษเลยก็ได้", "ให้รอการลงโทษ 5 ปี", "ให้ปรับสถานเดียว"], answer: 1, explanation: "มาตรา 69 ตอนท้าย บัญญัติว่า ถ้าการกระทำนั้นเกิดขึ้นเพราะความตื่นเต้น ความตกใจ หรือความกลัว ศาลจะไม่ลงโทษเลยก็ได้" },
+                { id: 30, category: CAT_3, section: "มาตรา 70", question: "ผู้ใดกระทำตามคำสั่งของเจ้าพนักงาน แม้คำสั่งนั้นจะมิชอบด้วยกฎหมาย แต่ผู้กระทำมีหน้าที่หรือเชื่อโดยสุจริตว่ามีหน้าที่ต้องปฏิบัติตาม ผู้นั้นต้องรับโทษหรือไม่?", options: ["ต้องรับโทษเต็มอัตรา", "ไม่ต้องรับโทษ เว้นแต่จะรู้ว่าคำสั่งนั้นเป็นคำสั่งซึ่งมิชอบด้วยกฎหมาย", "ไม่มีความผิดเลยทุกกรณี", "ต้องรับโทษกึ่งหนึ่ง"], answer: 1, explanation: "มาตรา 70 ผู้กระทำตามคำสั่งเจ้าพนักงานที่มิชอบด้วยกฎหมายโดยสุจริตไม่ต้องรับโทษ เว้นแต่จะรู้ว่าคำสั่งนั้นเป็นคำสั่งซึ่งมิชอบด้วยกฎหมาย" },
+                { id: 31, category: CAT_3, section: "มาตรา 71 วรรคหนึ่ง", question: "สามีลักทรัพย์ของภริยาที่จดทะเบียนสมรสกัน หรือภริยาลักทรัพย์ของสามี ผลทางกฎหมายตามมาตรา 71 วรรคหนึ่ง คือข้อใด?", options: ["ไม่มีความผิดเลย", "การกระทำเป็นความผิด แต่ผู้กระทำไม่ต้องรับโทษ (เหตุยกเว้นโทษ)", "ศาลจะลงโทษน้อยเพียงใดก็ได้", "เป็นความผิดยอมความไม่ได้"], answer: 1, explanation: "มาตรา 71 วรรคหนึ่ง ความผิดตามมาตรา 334 ถึง 336 วรรคแรก และมาตรา 341 ถึง 364 ถ้าเป็นการกระทำที่สามีกระทำต่อภริยา หรือภริยากระทำต่อสามี ผู้กระทำไม่ต้องรับโทษ" },
+                { id: 32, category: CAT_3, section: "มาตรา 72", question: "ผู้ใดบันดาลโทสะโดยถูกข่มเหงอย่างร้ายแรงด้วยเหตุอันไม่เป็นธรรม จึงกระทำความผิดต่อผู้ข่มเหงในขณะนั้น มีผลทางกฎหมายอย่างไร?", options: ["ไม่มีความผิด", "ไม่ต้องรับโทษ", "ศาลจะลงโทษน้อยกว่าที่กฎหมายกำหนดไว้สำหรับความผิดนั้นเพียงใดก็ได้ (เหตุลดโทษ)", "ลดโทษได้ไม่เกินกึ่งหนึ่ง"], answer: 2, explanation: "มาตรา 72 บันดาลโทสะเป็นเหตุลดโทษ โดยศาลจะลงโทษน้อยกว่าที่กฎหมายกำหนดไว้สำหรับความผิดนั้นเพียงใดก็ได้" },
+                { id: 33, category: CAT_3, section: "มาตรา 73", question: "เด็กอายุยังไม่เกินกี่ปี กระทำการอันกฎหมายบัญญัติเป็นความผิด เด็กนั้นไม่ต้องรับโทษ?", options: ["ไม่เกิน 7 ปี", "ไม่เกิน 10 ปี", "ไม่เกิน 12 ปี", "ไม่เกิน 15 ปี"], answer: 2, explanation: "มาตรา 73 (แก้ไขใหม่ พ.ศ. 2565) เด็กอายุยังไม่เกินสิบสองปี กระทำการอันกฎหมายบัญญัติเป็นความผิด เด็กนั้นไม่ต้องรับโทษ" },
+                { id: 34, category: CAT_3, section: "มาตรา 75", question: "ผู้ใดอายุกว่าสิบห้าปีแต่ต่ำกว่าสิบแปดปี กระทำความผิด ถ้าศาลเห็นสมควรพิพากษาลงโทษ ให้ศาลลดมาตราส่วนโทษที่กำหนดไว้สำหรับความผิดนั้นลงเท่าใด?", options: ["ลดลงหนึ่งในสี่", "ลดลงหนึ่งในสามหรือกึ่งหนึ่ง", "ลดลงสองในสาม", "ไม่ต้องรับโทษ"], answer: 1, explanation: "มาตรา 75 ถ้าศาลเห็นสมควรพิพากษาลงโทษ ให้ศาลลดมาตราส่วนโทษที่กำหนดไว้สำหรับความผิดนั้นลงหนึ่งในสามหรือกึ่งหนึ่ง" },
+
+                // --- หมวด 4 ---
+                { id: 35, category: CAT_4, section: "มาตรา 80", question: "ผู้ใดลงมือกระทำความผิดแล้ว แต่กระทำไปไม่ตลอด หรือกระทำไปตลอดแล้วแต่การกระทำนั้นไม่บรรลุผล ผู้นั้นพยายามกระทำความผิด ต้องระวางโทษเท่าใด?", options: ["หนึ่งในสามของโทษที่กฎหมายกำหนดไว้สำหรับความผิดนั้น", "กึ่งหนึ่งของโทษที่กฎหมายกำหนดไว้สำหรับความผิดนั้น", "สองในสามส่วนของโทษที่กฎหมายกำหนดไว้สำหรับความผิดนั้น", "เท่ากับความผิดสำเร็จ"], answer: 2, explanation: "มาตรา 80 วรรคสอง ผู้ใดพยายามกระทำความผิด ผู้นั้นต้องระวางโทษสองในสามส่วนของโทษที่กฎหมายกำหนดไว้สำหรับความผิดนั้น" },
+                { id: 36, category: CAT_4, section: "มาตรา 80", question: "ข้อใดถือว่าเข้าขั้น 'ลงมือกระทำความผิด' แล้ว อันเป็นความผิดฐานพยายามฆ่า?", options: ["ไปซื้อปืนและกระสุนมาเก็บไว้ที่บ้าน", "เดินถือปืนไปดักรอหน้าบ้านผู้เสียหายแต่ผู้เสียหายไม่กลับมา", "ยกปืนขึ้นเล็งไปยังผู้เสียหายและกำลังจะเหนี่ยวไกยิง แต่มีคนมาปัดปืนเสียก่อน", "เขียนจดหมายขู่ว่าจะฆ่า"], answer: 2, explanation: "การยกปืนเล็งไปยังเป้าหมายเป็นการกระทำที่ใกล้ชิดต่อผลสำเร็จของความผิดแล้ว ถือว่าลงมือกระทำความผิดตามมาตรา 80" },
+                { id: 37, category: CAT_4, section: "มาตรา 81", question: "นายดำเอาปืนที่ไม่มีกระสุนเลยไปจ่อยิงนายแดงโดยเข้าใจว่ามีกระสุนเต็มแม็กกาซีน นายดำมีความผิดฐานใด?", options: ["ไม่มีความผิดเลยเพราะปืนไม่มีลูก", "พยายามฆ่าผู้อื่นโดยการกระทำนั้นไม่สามารถจะบรรลุผลได้อย่างแน่แท้ ต้องระวางโทษไม่เกินกึ่งหนึ่งของโทษที่กฎหมายกำหนด (มาตรา 81)", "พยายามฆ่าตามมาตรา 80 โทษ 2 ใน 3", "ทำให้ตกใจกลัวตามมาตรา 392"], answer: 1, explanation: "มาตรา 81 การกระทำซึ่งไม่สามารถจะบรรลุผลได้อย่างแน่แท้ เพราะเหตุปัจจัยซึ่งใช้ในการกระทำหรือเหตุแห่งวัตถุที่มุ่งหมายกระทำต่อ ให้ถือว่าผู้นั้นพยายามกระทำความผิด แต่ให้ลงโทษไม่เกินกึ่งหนึ่งของโทษที่กฎหมายกำหนดไว้สำหรับความผิดนั้น" },
+                { id: 38, category: CAT_4, section: "มาตรา 82", question: "ผู้ใดพยายามกระทำความผิด หากยับยั้งเสียเองไม่กระทำการให้ตลอด หรือกลับใจแก้ไขไม่ให้การกระทำนั้นบรรลุผล มีผลทางกฎหมายอย่างไร?", options: ["ลดโทษลงกึ่งหนึ่ง", "ผู้นั้นไม่ต้องรับโทษสำหรับการพยายามกระทำความผิดนั้น", "ไม่มีความผิดเลย", "รับโทษ 1 ใน 3"], answer: 1, explanation: "มาตรา 82 บัญญัติว่า ผู้ใดพยายามกระทำความผิด หากยับยั้งเสียเองไม่กระทำการให้ตลอด หรือกลับใจแก้ไขไม่ให้การกระทำนั้นบรรลุผล ผู้นั้นไม่ต้องรับโทษสำหรับการพยายามกระทำความผิดนั้น (เว้นแต่การที่ได้กระทำไปแล้วต้องตามบทกฎหมายที่บัญญัติเป็นความผิดก็รับผิดเฉพาะส่วนนั้น)" },
+                { id: 39, category: CAT_4, section: "มาตรา 105", question: "ผู้ใดพยายามกระทำความผิดลหุโทษ ต้องรับโทษหรือไม่?", options: ["รับโทษ 2 ใน 3", "รับโทษกึ่งหนึ่ง", "ผู้นั้นไม่ต้องรับโทษ", "ปรับไม่เกิน 1,000 บาท"], answer: 2, explanation: "มาตรา 105 บัญญัติว่า ผู้ใดพยายามกระทำความผิดลหุโทษ ผู้นั้นไม่ต้องรับโทษ" },
+
+                // --- หมวด 5 ---
+                { id: 40, category: CAT_5, section: "มาตรา 83", question: "ในกรณีความผิดใดเกิดขึ้นโดยการกระทำของบุคคลตั้งแต่สองคนขึ้นไป ผู้ที่ได้ร่วมกระทำความผิดด้วยกันนั้นเป็นตัวการ ต้องระวางโทษอย่างไร?", options: ["รับโทษกึ่งหนึ่งของความผิดนั้น", "รับโทษสองในสามส่วน", "ต้องระวางโทษตามที่กฎหมายกำหนดไว้สำหรับความผิดนั้น", "แบ่งโทษกันคนละครึ่ง"], answer: 2, explanation: "มาตรา 83 ผู้ที่ได้ร่วมกระทำความผิดด้วยกันนั้นเป็นตัวการ ต้องระวางโทษตามที่กฎหมายกำหนดไว้สำหรับความผิดนั้น" },
+                { id: 41, category: CAT_5, section: "มาตรา 83", question: "นาย ก. และนาย ข. วางแผนร่วมกันปล้นร้านทอง โดยนาย ก. ยืนดูต้นทางอยู่หน้าร้านพร้อมส่งสัญญาณ ส่วนนาย ข. เข้าไปชิงทองในร้าน นาย ก. มีความรับผิดฐานใด?", options: ["ผู้สนับสนุน", "ตัวการร่วมกันกระทำความผิด เพราะแบ่งหน้าที่กันทำและอยู่ในที่เกิดเหตุพร้อมช่วยเหลือทันที", "ผู้ใช้ให้กระทำความผิด", "ไม่มีความผิดเพราะไม่ได้เข้าไปในร้าน"], answer: 1, explanation: "การแบ่งหน้าที่กันทำโดยดูต้นทางใกล้ชิดที่เกิดเหตุ ถือเป็นการร่วมกระทำความผิดในฐานะตัวการตามมาตรา 83" },
+                { id: 42, category: CAT_5, section: "มาตรา 84", question: "ผู้ใดก่อให้ผู้อื่นกระทำความผิดไม่ว่าด้วยการใช้ บังคับ ขู่เข็ญ จ้าง วาน หรือยุยงส่งเสริม ผู้นั้นเป็นผู้ใช้ให้กระทำความผิด ถ้าความผิดมิได้กระทำลง ผู้ใช้ต้องรับโทษอย่างไร?", options: ["ไม่ต้องรับโทษเลย", "รับโทษเพียงหนึ่งในสามของโทษที่กำหนดไว้สำหรับความผิดนั้น", "รับโทษกึ่งหนึ่ง", "รับโทษเท่ากับตัวการ"], answer: 1, explanation: "มาตรา 84 วรรคสอง ถ้าความผิดมิได้กระทำลง ไม่ว่าจะเป็นเพราะผู้ถูกใช้ไม่ยอมกระทำ ยังไม่ได้กระทำ หรือเหตุอื่นใด ผู้ใช้ต้องระวางโทษเพียงหนึ่งในสามของโทษที่กำหนดไว้สำหรับความผิดนั้น" },
+                { id: 43, category: CAT_5, section: "มาตรา 85", question: "ผู้ใดโฆษณาหรือประกาศแก่บุคคลทั่วไปให้กระทำความผิด และความผิดนั้นมีกำหนดโทษไม่ต่ำกว่าหกเดือน ผู้นั้นต้องระวางโทษอย่างไร (แม้ยังไม่มีใครทำตาม)?", options: ["หนึ่งในสามของโทษที่กำหนดไว้", "กึ่งหนึ่งของโทษที่กำหนดไว้สำหรับความผิดนั้น", "สองในสามส่วน", "ไม่ต้องรับโทษ"], answer: 1, explanation: "มาตรา 85 วรรคหนึ่ง ผู้โฆษณาหรือประกาศแก่บุคคลทั่วไปให้กระทำความผิดที่มีโทษไม่ต่ำกว่า 6 เดือน ต้องระวางโทษกึ่งหนึ่งของโทษที่กำหนดไว้สำหรับความผิดนั้น" },
+                { id: 44, category: CAT_5, section: "มาตรา 86", question: "ผู้ใดกระทำด้วยประการใดๆ อันเป็นการช่วยเหลือหรือให้ความสะดวกในการที่ผู้อื่นกระทำความผิดก่อนหรือขณะกระทำความผิด ผู้นั้นเป็นผู้สนับสนุน ต้องระวางโทษเท่าใด?", options: ["หนึ่งในสามส่วนของโทษที่กำหนดไว้", "กึ่งหนึ่งของโทษที่กำหนดไว้", "สองในสามส่วนของโทษที่กำหนดไว้สำหรับความผิดที่สนับสนุนนั้น", "เท่ากับตัวการ"], answer: 2, explanation: "มาตรา 86 ผู้สนับสนุนต้องระวางโทษสองในสามส่วนของโทษที่กำหนดไว้สำหรับความผิดที่สนับสนุนนั้น" },
+                { id: 45, category: CAT_5, section: "มาตรา 87", question: "นาย ก. ใช้ให้นาย ข. ไปทำร้ายร่างกายนาย ค. แต่ปรากฏว่านาย ข. กลับไปฆ่านาย ค. ตายโดยเจตนา นาย ก. ต้องรับผิดเพียงใด?", options: ["รับผิดฐานผู้ใช้ให้ฆ่าคนตาย", "รับผิดฐานผู้ใช้ให้ทำร้ายร่างกายเท่านั้น (ตามขอบเขตที่ใช้)", "รับผิดฐานฆ่าคนตายโดยไม่เจตนา", "ไม่ต้องรับผิดเลย"], answer: 1, explanation: "มาตรา 87 วรรคหนึ่ง ในกรณีที่มีการกระทำความผิดเพราะมีผู้ใช้ หรือเพราะมีผู้สนับสนุน ถ้าผู้กระทำความผิดได้กระทำไปเกินขอบเขตที่ใช้หรือที่สนับสนุน ผู้ใช้หรือผู้สนับสนุนต้องรับผิดทางอาญาเพียงสำหรับความผิดเท่าที่อยู่ในขอบเขตที่ใช้หรือที่สนับสนุนเท่านั้น" },
+                { id: 46, category: CAT_5, section: "มาตรา 88", question: "ถ้าความผิดที่ได้ใช้ ได้โฆษณาหรือประกาศแก่บุคคลทั่วไปให้กระทำ หรือได้สนับสนุนยังมิได้กระทำลง ผู้ใช้หรือผู้สนับสนุนเข้าขัดขวางจนความผิดนั้นไม่สามารถกระทำลงได้ มีผลอย่างไร?", options: ["รับโทษ 1 ใน 3", "ผู้นั้นไม่ต้องรับโทษ", "ลดโทษกึ่งหนึ่ง", "ปรับไม่เกิน 5,000 บาท"], answer: 1, explanation: "มาตรา 88 บัญญัติให้ผู้ขัดขวางจนความผิดนั้นไม่สามารถกระทำลงได้ ไม่ต้องรับโทษ" },
+                { id: 47, category: CAT_5, section: "มาตรา 89", question: "นายดำชวนนายแดงไปลักทรัพย์ของนางขาวซึ่งเป็นภริยาที่ชอบด้วยกฎหมายของนายดำ นายแดงจะอ้างเหตุยกเว้นโทษตามมาตรา 71 วรรคหนึ่ง ของนายดำมาใช้กับตนได้หรือไม่?", options: ["อ้างได้เพราะเป็นตัวการร่วมกัน", "อ้างไม่ได้ เพราะเหตุส่วนตัวอันเกี่ยวกับฐานะความสัมพันธ์เฉพาะตัวของนายดำ ย่อมไม่เป็นคุณแก่ผู้ร่วมกระทำผิดอื่น (มาตรา 89)", "อ้างได้แต่ลดโทษกึ่งหนึ่ง", "อ้างได้ถ้านางขาวไม่เอาเรื่อง"], answer: 1, explanation: "มาตรา 89 เหตุส่วนตัวอันเกี่ยวกับฐานะหรือความสัมพันธ์เฉพาะตัวของผู้กระทำความผิดคนใด ไม่เป็นคุณหรือโทษแก่ผู้ร่วมกระทำความผิดคนอื่น" },
+                { id: 48, category: CAT_5, section: "มาตรา 90", question: "การกระทำอันใดเป็นกรรมเดียวเป็นความผิดต่อกฎหมายหลายบท กฎหมายกำหนดให้ลงโทษอย่างไร?", options: ["ลงโทษทุกบทเรียงกระทงความผิด", "ให้ใช้กฎหมายบทที่มีโทษหนักที่สุดลงโทษแก่ผู้กระทำความผิด", "ให้ใช้กฎหมายบทที่มีโทษเบาที่สุด", "ให้เอาโทษทุกบทมารวมกันหารสอง"], answer: 1, explanation: "มาตรา 90 เมื่อการกระทำใดอันเป็นกรรมเดียวเป็นความผิดต่อกฎหมายหลายบท ให้ใช้กฎหมายบทที่มีโทษหนักที่สุดลงโทษแก่ผู้กระทำความผิด" },
+                { id: 49, category: CAT_5, section: "มาตรา 91", question: "เมื่อปรากฏว่าผู้ใดได้กระทำการอันเป็นความผิดหลายกรรมต่างกัน ศาลจะลงโทษผู้นั้นอย่างไร?", options: ["ลงโทษเฉพาะกรรมที่หนักที่สุด", "ลงโทษผู้นั้นทุกกรรมเป็นกระทงความผิดไป", "ลงโทษเพียงกรรมเดียว", "ยกฟ้องกรรมที่เบา"], answer: 1, explanation: "มาตรา 91 เมื่อปรากฏว่าผู้ใดได้กระทำการอันเป็นความผิดหลายกรรมต่างกัน ให้ศาลลงโทษผู้นั้นทุกกรรมเป็นกระทงความผิดไป" },
+
+                // --- หมวด 6 ---
+                { id: 50, category: CAT_6, section: "มาตรา 288", question: "ความผิดฐานฆ่าผู้อื่นโดยเจตนาตามมาตรา 288 มีระวางโทษอย่างไร?", options: ["จำคุก 1 ปี ถึง 10 ปี", "จำคุก 5 ปี ถึง 20 ปี", "ประหารชีวิต จำคุกตลอดชีวิต หรือจำคุกตั้งแต่สิบห้าปีถึงยี่สิบปี", "ประหารชีวิตสถานเดียว"], answer: 2, explanation: "มาตรา 288 ผู้ใดฆ่าผู้อื่น ต้องระวางโทษประหารชีวิต จำคุกตลอดชีวิต หรือจำคุกตั้งแต่สิบห้าปีถึงยี่สิบปี" },
+                { id: 51, category: CAT_6, section: "มาตรา 289", question: "ข้อใดเป็นเหตุฉกรรจ์ในความผิดฐานฆ่าผู้อื่นตามมาตรา 289 ซึ่งมีระวางโทษประหารชีวิตสถานเดียว?", options: ["ฆ่าผู้อื่นในเวลากลางคืน", "ฆ่าบุพการี หรือฆ่าผู้อื่นโดยไตร่ตรองไว้ก่อน หรือฆ่าผู้อื่นโดยทรมานหรือโดยกระทำทารุณโหดร้าย", "ฆ่าผู้อื่นโดยใช้ปืน", "ฆ่าผู้อื่นในเคหสถาน"], answer: 1, explanation: "มาตรา 289 กำหนดโทษประหารชีวิตสถานเดียวสำหรับฆ่าบุพการี เจ้าพนักงาน ไตร่ตรองไว้ก่อน ทรมาน/ทารุณโหดร้าย ฯลฯ" },
+                { id: 52, category: CAT_6, section: "มาตรา 290", question: "ผู้ใดมิได้มีเจตนาฆ่า แต่ทำร้ายผู้อื่นจนเป็นเหตุให้ผู้นั้นถึงแก่ความตาย มีความผิดตามมาตราใด?", options: ["มาตรา 288", "มาตรา 290", "มาตรา 291", "มาตรา 295"], answer: 1, explanation: "มาตรา 290 ผู้ใดมิได้มีเจตนาฆ่า แต่ทำร้ายผู้อื่นจนเป็นเหตุให้ผู้นั้นถึงแก่ความตาย ต้องระวางโทษจำคุกตั้งแต่สามปีถึงสิบห้าปี" },
+                { id: 53, category: CAT_6, section: "มาตรา 291", question: "ผู้ใดกระทำโดยประมาท และการกระทำนั้นเป็นเหตุให้ผู้อื่นถึงแก่ความตาย มีความผิดตามมาตราใด?", options: ["มาตรา 290", "มาตรา 291", "มาตรา 300", "มาตรา 390"], answer: 1, explanation: "มาตรา 291 ผู้ใดกระทำโดยประมาท และการกระทำนั้นเป็นเหตุให้ผู้อื่นถึงแก่ความตาย ต้องระวางโทษจำคุกไม่เกินสิบปี และปรับไม่เกินสองแสนบาท" },
+                { id: 54, category: CAT_6, section: "มาตรา 295", question: "ผู้ใดทำร้ายผู้อื่น จนเป็นเหตุให้เกิดอันตรายแก่กายหรือจิตใจของผู้อื่นนั้น มีความผิดตามมาตราใด?", options: ["มาตรา 295", "มาตรา 297", "มาตรา 300", "มาตรา 391"], answer: 0, explanation: "มาตรา 295 ผู้ใดทำร้ายผู้อื่น จนเป็นเหตุให้เกิดอันตรายแก่กายหรือจิตใจของผู้อื่นนั้น ผู้นั้นกระทำความผิดฐานทำร้ายร่างกาย ต้องระวางโทษจำคุกไม่เกินสองปี หรือปรับไม่เกินสี่หมื่นบาท หรือทั้งจำทั้งปรับ" },
+                { id: 55, category: CAT_6, section: "มาตรา 297", question: "ข้อใดถือเป็น 'อันตรายสาหัส' ตามมาตรา 297?", options: ["ฟกช้ำดำเขียวที่แขนรักษา 3 วันหาย", "ตาบอด หูหนวก ลิ้นขาด หรือเสียฆานประสาท หรือทุพพลภาพ หรือป่วยเจ็บด้วยอาการทุกขเวทนาเกินกว่ายี่สิบวัน หรือจนประกอบกรณียกิจตามปกติไม่ได้เกินกว่ายี่สิบวัน", "ฟันหัก 1 ซี่", "มีบาดแผลถลอกที่เข่า"], answer: 1, explanation: "มาตรา 297 ระบุลักษณะอันตรายสาหัสไว้ 8 อนุมาตรา รวมถึงเจ็บป่วยทุกขเวทนาหรือประกอบกรณียกิจตามปกติไม่ได้เกินกว่า 20 วัน" },
+                { id: 56, category: CAT_6, section: "มาตรา 300", question: "ผู้ใดกระทำโดยประมาท และการกระทำนั้นเป็นเหตุให้ผู้อื่นรับอันตรายสาหัส มีความผิดตามมาตราใด?", options: ["มาตรา 291", "มาตรา 297", "มาตรา 300", "มาตรา 390"], answer: 2, explanation: "มาตรา 300 ผู้ใดกระทำโดยประมาท และการกระทำนั้นเป็นเหตุให้ผู้อื่นรับอันตรายสาหัส ต้องระวางโทษจำคุกไม่เกินสามปี หรือปรับไม่เกินหกหมื่นบาท หรือทั้งจำทั้งปรับ" },
+                { id: 57, category: CAT_6, section: "มาตรา 309", question: "ผู้ใดข่มขืนใจผู้อื่นให้กระทำการใด ไม่กระทำการใด หรือจำยอมต่อสิ่งใด โดยทำให้กลัวว่าจะเกิดอันตรายต่อชีวิต ร่างกาย เสรีภาพ ชื่อเสียงหรือทรัพย์สิน หรือโดยใช้กำลังประทุษร้าย มีความผิดฐานใด?", options: ["หน่วงเหนี่ยวกักขัง (มาตรา 310)", "ความผิดต่อเสรีภาพ (มาตรา 309)", "กรรโชก (มาตรา 337)", "หมิ่นประมาท (มาตรา 326)"], answer: 1, explanation: "มาตรา 309 เป็นบททั่วไปของความผิดต่อเสรีภาพฐานข่มขืนใจผู้อื่น" },
+                { id: 58, category: CAT_6, section: "มาตรา 310", question: "ผู้ใดหน่วงเหนี่ยวหรือกักขังผู้อื่น หรือกระทำด้วยประการใดให้ผู้อื่นปราศจากเสรีภาพในร่างกาย มีความผิดตามมาตราใด?", options: ["มาตรา 309", "มาตรา 310", "มาตรา 317", "มาตรา 326"], answer: 1, explanation: "มาตรา 310 ผู้ใดหน่วงเหนี่ยวหรือกักขังผู้อื่น หรือกระทำด้วยประการใดให้ผู้อื่นปราศจากเสรีภาพในร่างกาย ต้องระวางโทษจำคุกไม่เกินสามปี หรือปรับไม่เกินหกหมื่นบาท หรือทั้งจำทั้งปรับ" },
+                { id: 59, category: CAT_6, section: "มาตรา 317", question: "ผู้ใดโดยปราศจากเหตุอันสมควร พรากเด็กอายุยังไม่เกินสิบห้าปีไปเสียจากบิดามารดา ผู้ปกครอง หรือผู้ดูแล มีความผิดตามมาตราใด (แม้เด็กจะยินยอมก็ตาม)?", options: ["มาตรา 317", "มาตรา 318", "มาตรา 319", "มาตรา 277"], answer: 0, explanation: "มาตรา 317 พรากเด็กอายุไม่เกิน 15 ปี เป็นความผิดเสมอแม้เด็กจะเต็มใจหรือยินยอมไปด้วยก็ตาม" },
+                { id: 60, category: CAT_6, section: "มาตรา 326", question: "ผู้ใดใส่ความผู้อื่นต่อบุคคลที่สาม โดยประการที่น่าจะทำให้ผู้อื่นนั้นเสียชื่อเสียง ถูกดูหมิ่น หรือถูกเกลียดชัง ผู้นั้นกระทำความผิดฐานใด?", options: ["ดูหมิ่นซึ่งหน้า (มาตรา 393)", "หมิ่นประมาท (มาตรา 326)", "แจ้งความเท็จ (มาตรา 137)", "ฟ้องเท็จ (มาตรา 175)"], answer: 1, explanation: "มาตรา 326 หมิ่นประมาทต้องเป็นการ 'ใส่ความผู้อื่นต่อบุคคลที่สาม' โดยประการที่น่าจะทำให้เสียชื่อเสียง ถูกดูหมิ่น หรือถูกเกลียดชัง" },
+                { id: 61, category: CAT_6, section: "มาตรา 329", question: "ผู้ใดแสดงความคิดเห็นหรือข้อความใดโดยสุจริต เพื่อความชอบธรรม ป้องกันตนหรือป้องกันส่วนได้เสียเกี่ยวกับตนตามคลองธรรม หรือติชมด้วยความเป็นธรรม มีผลทางกฎหมายอย่างไร?", options: ["ผิดฐานหมิ่นประมาทแต่ลดโทษ", "ผู้นั้นไม่มีความผิดฐานหมิ่นประมาท (มาตรา 329)", "ผิดฐานหมิ่นประมาทด้วยการโฆษณา", "ต้องขอขมาทางหนังสือพิมพ์"], answer: 1, explanation: "มาตรา 329 เป็นเหตุยกเว้นความผิดฐานหมิ่นประมาท เมื่อแสดงความคิดเห็นหรือข้อความโดยสุจริตตามเงื่อนไขที่กฎหมายกำหนด" },
+                { id: 62, category: CAT_6, section: "มาตรา 276", question: "ผู้ใดข่มขืนกระทำชำเราผู้อื่นโดยขู่เข็ญด้วยประการใดๆ โดยใช้กำลังประทุษร้าย โดยผู้อื่นนั้นอยู่ในภาวะที่ไม่สามารถขัดขืนได้ หรือโดยทำให้ผู้อื่นนั้นเข้าใจผิดว่าตนเป็นบุคคลอื่น มีความผิดตามมาตราใด?", options: ["มาตรา 276", "มาตรา 278", "มาตรา 282", "มาตรา 319"], answer: 0, explanation: "มาตรา 276 บัญญัติความผิดฐานข่มขืนกระทำชำเรา" },
+
+                // --- หมวด 7 ---
+                { id: 63, category: CAT_7, section: "มาตรา 334", question: "ผู้ใดเอาทรัพย์ของผู้อื่น หรือที่ผู้อื่นเป็นเจ้าของรวมอยู่ด้วยไปโดยทุจริต ผู้นั้นกระทำความผิดฐานใด?", options: ["ยักยอกทรัพย์ (มาตรา 352)", "ลักทรัพย์ (มาตรา 334)", "วิ่งราวทรัพย์ (มาตรา 336)", "ฉ้อโกง (มาตรา 341)"], answer: 1, explanation: "มาตรา 334 ลักทรัพย์คือการเอาทรัพย์ของผู้อื่นไปโดยทุจริต (แย่งการครอบครอง)" },
+                { id: 64, category: CAT_7, section: "มาตรา 335", question: "ข้อใดเป็นเหตุฉกรรจ์ในความผิดฐานลักทรัพย์ตามมาตรา 335 ซึ่งมีโทษหนักขึ้น?", options: ["ลักทรัพย์ในเวลากลางวัน", "ลักทรัพย์ในเวลากลางคืน หรือในเคหสถาน หรือโดยทำอันตรายสิ่งกีดกั้นสำหรับคุ้มครองบุคคลหรือทรัพย์ หรือโดยร่วมกระทำความผิดด้วยกันตั้งแต่สองคนขึ้นไป", "ลักทรัพย์ราคาไม่เกิน 1,000 บาท", "ลักทรัพย์ในตลาดสดตอนเที่ยง"], answer: 1, explanation: "มาตรา 335 บัญญัติเหตุฉกรรจ์ของลักทรัพย์ไว้ 12 อนุมาตรา เช่น เวลากลางคืน เคหสถาน ทำอันตรายสิ่งกีดกั้น ร่วมกันตั้งแต่ 2 คนขึ้นไป ฯลฯ" },
+                { id: 65, category: CAT_7, section: "มาตรา 336", question: "ผู้ใดลักทรัพย์โดยฉกฉวยเอาซึ่งหน้า ผู้นั้นกระทำความผิดฐานใด?", options: ["ชิงทรัพย์ (มาตรา 339)", "วิ่งราวทรัพย์ (มาตรา 336)", "กรรโชก (มาตรา 337)", "ปล้นทรัพย์ (มาตรา 340)"], answer: 1, explanation: "มาตรา 336 วิ่งราวทรัพย์คือการลักทรัพย์โดยฉกฉวยเอาซึ่งหน้า (กิริยารวดเร็วฉับพลันโดยไม่ทันรู้ตัวหรือขัดขวางไม่ทัน)" },
+                { id: 66, category: CAT_7, section: "มาตรา 337", question: "ผู้ใดข่มขืนใจผู้อื่นให้ยอมให้หรือยอมจะให้ตนหรือผู้อื่นได้ประโยชน์ในลักษณะที่เป็นทรัพย์สิน โดยใช้กำลังประทุษร้าย หรือโดยขู่เข็ญว่าจะทำอันตรายต่อชีวิต ร่างกาย เสรีภาพ ชื่อเสียงหรือทรัพย์สินของผู้ถูกขู่เข็ญหรือของบุคคลที่สาม จนผู้ถูกข่มขืนใจยอมเช่นว่านั้น ผู้นั้นกระทำความผิดฐานใด?", options: ["ชิงทรัพย์ (มาตรา 339)", "กรรโชก (มาตรา 337)", "รีดเอาทรัพย์ (มาตรา 338)", "ฉ้อโกง (มาตรา 341)"], answer: 1, explanation: "มาตรา 337 ความผิดฐานกรรโชก (ข่มขืนใจให้เขายอมให้ประโยชน์ในลักษณะที่เป็นทรัพย์สิน)" },
+                { id: 67, category: CAT_7, section: "มาตรา 338", question: "ผู้ใดข่มขืนใจผู้อื่นให้ยอมให้หรือยอมจะให้ตนหรือผู้อื่นได้ประโยชน์ในลักษณะที่เป็นทรัพย์สิน โดยขู่เข็ญว่าจะเปิดเผยความลับซึ่งการเปิดเผยนั้นจะทำให้ผู้ถูกขู่เข็ญหรือบุคคลที่สามเสียหาย จนผู้ถูกข่มขืนใจยอมเช่นว่านั้น ผู้นั้นกระทำความผิดฐานใด?", options: ["กรรโชก (มาตรา 337)", "รีดเอาทรัพย์ (มาตรา 338)", "หมิ่นประมาท (มาตรา 326)", "ฉ้อโกง (มาตรา 341)"], answer: 1, explanation: "มาตรา 338 ความผิดฐานรีดเอาทรัพย์ (Blackmail) ใช้การขู่ว่าจะเปิดเผยความลับเป็นเครื่องมือ" },
+                { id: 68, category: CAT_7, section: "มาตรา 339", question: "ผู้ใดลักทรัพย์โดยใช้กำลังประทุษร้าย หรือขู่เข็ญว่าในทันใดนั้นจะใช้กำลังประทุษร้าย เพื่อความสะดวกแก่การลักทรัพย์หรือการพาทรัพย์นั้นไป ให้ยื่นให้ซึ่งทรัพย์นั้น ยึดถือเอาทรัพย์นั้นไว้ ปกปิดการกระทำความผิดนั้น หรือให้พ้นจากการจับกุม ผู้นั้นกระทำความผิดฐานใด?", options: ["วิ่งราวทรัพย์ (มาตรา 336)", "ชิงทรัพย์ (มาตรา 339)", "ปล้นทรัพย์ (มาตรา 340)", "กรรโชก (มาตรา 337)"], answer: 1, explanation: "มาตรา 339 ชิงทรัพย์คือลักทรัพย์บวกการใช้กำลังประทุษร้ายหรือขู่เข็ญว่าจะใช้กำลังประทุษร้ายในทันใดนั้น" },
+                { id: 69, category: CAT_7, section: "มาตรา 340", question: "ผู้ใดชิงทรัพย์โดยร่วมกันกระทำความผิดด้วยกันตั้งแต่กี่คนขึ้นไป จึงจะมีความผิดฐาน 'ปล้นทรัพย์' ตามมาตรา 340?", options: ["ตั้งแต่ 2 คนขึ้นไป", "ตั้งแต่ 3 คนขึ้นไป", "ตั้งแต่ 5 คนขึ้นไป", "ตั้งแต่ 10 คนขึ้นไป"], answer: 1, explanation: "มาตรา 340 ผู้ใดชิงทรัพย์โดยร่วมกันกระทำความผิดด้วยกันตั้งแต่สามคนขึ้นไป ผู้นั้นกระทำความผิดฐานปล้นทรัพย์" },
+                { id: 70, category: CAT_7, section: "มาตรา 341", question: "ผู้ใดโดยทุจริต หลอกลวงผู้อื่นด้วยการแสดงข้อความอันเป็นเท็จ หรือปกปิดข้อความจริงซึ่งควรบอกให้แจ้ง และโดยการหลอกลวงดังว่านั้นได้ไปซึ่งทรัพย์สินจากผู้ถูกหลอกลวงหรือบุคคลที่สาม มีความผิดฐานใด?", options: ["ยักยอก (มาตรา 352)", "ฉ้อโกง (มาตรา 341)", "ลักทรัพย์ (มาตรา 334)", "รับของโจร (มาตรา 357)"], answer: 1, explanation: "มาตรา 341 ฉ้อโกงคือการหลอกลวงให้ผู้เสียหายหลงเชื่อและส่งมอบทรัพย์สินให้โดยสมัครใจอันเกิดจากกลฉ้อฉล" },
+                { id: 71, category: CAT_7, section: "มาตรา 352", question: "ผู้ใดครอบครองทรัพย์ซึ่งเป็นของผู้อื่น หรือซึ่งผู้อื่นเป็นเจ้าของรวมอยู่ด้วย เบียดบังเอาทรัพย์นั้นเป็นของตนหรือบุคคลที่สามโดยทุจริต ผู้นั้นกระทำความผิดฐานใด?", options: ["ลักทรัพย์ (มาตรา 334)", "ยักยอก (มาตรา 352)", "ฉ้อโกง (มาตรา 341)", "ทำให้เสียทรัพย์ (มาตรา 358)"], answer: 1, explanation: "มาตรา 352 ยักยอกต่างจากลักทรัพย์ตรงที่ผู้กระทำ 'ครอบครองทรัพย์นั้นอยู่แล้ว' แล้วเบียดบังเอาไปโดยทุจริต" },
+                { id: 72, category: CAT_7, section: "มาตรา 357", question: "ผู้ใดช่วยซ่อนเร้น ช่วยจำหน่าย ช่วยพาเอาไปเสีย ซื้อ รับจำนำ หรือรับไว้โดยประการใดซึ่งทรัพย์อันได้มาโดยการกระทำความผิดฐานลักทรัพย์ วิ่งราวทรัพย์ กรรโชก รีดเอาทรัพย์ ชิงทรัพย์ ปล้นทรัพย์ ฉ้อโกง ยักยอก หรือเจ้าพนักงานยักยอกทรัพย์ มีความผิดฐานใด?", options: ["ผู้สนับสนุนลักทรัพย์", "รับของโจร (มาตรา 357)", "โกงเจ้าหนี้ (มาตรา 350)", "ทำให้เสียทรัพย์ (มาตรา 358)"], answer: 1, explanation: "มาตรา 357 ความผิดฐานรับของโจร เกิดขึ้นภายหลังความผิดมูลฐาน 9 ฐานสำเร็จลงแล้ว" },
+                { id: 73, category: CAT_7, section: "มาตรา 358", question: "ผู้ใดทำให้เสียหาย ทำลาย ทำให้เสื่อมค่า หรือทำให้ไร้ประโยชน์ ซึ่งทรัพย์ของผู้อื่นหรือผู้อื่นเป็นเจ้าของรวมอยู่ด้วย ผู้นั้นกระทำความผิดฐานใด?", options: ["บุกรุก (มาตรา 362)", "ทำให้เสียทรัพย์ (มาตรา 358)", "ลักทรัพย์ (มาตรา 334)", "วางเพลิงเผาทรัพย์ (มาตรา 217)"], answer: 1, explanation: "มาตรา 358 ความผิดฐานทำให้เสียทรัพย์ (ต้องมีเจตนาทำลาย/ทำให้เสียหาย โดยไม่มีเจตนาทุจริตเอาทรัพย์ไป)" },
+                { id: 74, category: CAT_7, section: "มาตรา 362", question: "ผู้ใดเข้าไปในอสังหาริมทรัพย์ของผู้อื่นเพื่อถือการครอบครองอสังหาริมทรัพย์นั้นทั้งหมดหรือแต่บางส่วน หรือเข้าไปกระทำการใดๆ อันเป็นการรบกวนการครอบครองอสังหาริมทรัพย์ของเขาโดยปกติสุข มีความผิดฐานใด?", options: ["บุกรุก (มาตรา 362)", "ทำให้เสียทรัพย์ (มาตรา 358)", "ลักทรัพย์ (มาตรา 334)", "มั่วสุม (มาตรา 215)"], answer: 0, explanation: "มาตรา 362 บัญญัติความผิดฐานบุกรุกอสังหาริมทรัพย์ของผู้อื่น" },
+
+                // --- หมวด 8 ---
+                { id: 75, category: CAT_8, section: "มาตรา 136", question: "ผู้ใดดูหมิ่นเจ้าพนักงานซึ่งกระทำการตามหน้าที่ หรือเพราะได้กระทำการตามหน้าที่ มีความผิดตามมาตราใด?", options: ["มาตรา 136", "มาตรา 137", "มาตรา 138", "มาตรา 393"], answer: 0, explanation: "มาตรา 136 บัญญัติความผิดฐานดูหมิ่นเจ้าพนักงานซึ่งกระทำการตามหน้าที่" },
+                { id: 76, category: CAT_8, section: "มาตรา 137", question: "ผู้ใดแจ้งข้อความอันเป็นเท็จแก่เจ้าพนักงาน ซึ่งอาจทำให้ผู้อื่นหรือประชาชนเสียหาย มีความผิดตามมาตราใด?", options: ["มาตรา 136", "มาตรา 137", "มาตรา 172", "มาตรา 175"], answer: 1, explanation: "มาตรา 137 แจ้งความเท็จแก่เจ้าพนักงานทั่วไป (หากเป็นแจ้งความเท็จเกี่ยวกับความผิดอาญาจะเป็นมาตรา 172)" },
+                { id: 77, category: CAT_8, section: "มาตรา 147", question: "ผู้ใดเป็นเจ้าพนักงาน มีหน้าที่ซื้อ ทำ จัดการหรือรักษาทรัพย์ใด เบียดบังทรัพย์นั้นเป็นของตน หรือเป็นของผู้อื่นโดยทุจริต มีความผิดตามมาตราใด?", options: ["มาตรา 147 (เจ้าพนักงานยักยอกทรัพย์)", "มาตรา 149", "มาตรา 157", "มาตรา 352"], answer: 0, explanation: "มาตรา 147 บัญญัติความผิดฐานเจ้าพนักงานยักยอกทรัพย์" },
+                { id: 78, category: CAT_8, section: "มาตรา 149", question: "ผู้ใดเป็นเจ้าพนักงาน สมาชิกสภานิติบัญญัติแห่งรัฐ สมาชิกสภาจังหวัด หรือสมาชิกสภาเทศบาล เรียก รับ หรือยอมจะรับทรัพย์สินหรือประโยชน์อื่นใดสำหรับตนเองหรือผู้อื่นโดยมิชอบ เพื่อกระทำการหรือไม่กระทำการอย่างใดในตำแหน่ง มีความผิดตามมาตราใด?", options: ["มาตรา 144", "มาตรา 147", "มาตรา 149 (เจ้าพนักงานเรียกรับสินบน)", "มาตรา 157"], answer: 2, explanation: "มาตรา 149 เจ้าพนักงานเรียก รับ หรือยอมจะรับสินบน (ส่วนผู้ให้สินบนผิดตามมาตรา 144)" },
+                { id: 79, category: CAT_8, section: "มาตรา 157", question: "ผู้ใดเป็นเจ้าพนักงาน ปฏิบัติหรือละเว้นการปฏิบัติหน้าที่โดยมิชอบ เพื่อให้เกิดความเสียหายแก่ผู้หนึ่งผู้ใด หรือปฏิบัติหรือละเว้นการปฏิบัติหน้าที่โดยทุจริต มีความผิดตามมาตราใด?", options: ["มาตรา 147", "มาตรา 149", "มาตรา 157", "มาตรา 162"], answer: 2, explanation: "มาตรา 157 เป็นบททั่วไปสำหรับความผิดฐานเจ้าพนักงานปฏิบัติหรือละเว้นการปฏิบัติหน้าที่โดยมิชอบหรือโดยทุจริต" },
+                { id: 80, category: CAT_8, section: "มาตรา 177", question: "ผู้ใดเบิกความอันเป็นเท็จในการพิจารณาคดีต่อศาล ถ้าความเท็จนั้นเป็นข้อสำคัญในคดี มีความผิดตามมาตราใด?", options: ["มาตรา 137", "มาตรา 172", "มาตรา 175", "มาตรา 177 (เบิกความเท็จ)"], answer: 3, explanation: "มาตรา 177 บัญญัติความผิดฐานเบิกความเท็จในการพิจารณาคดีต่อศาล (หากเป็นคดีอาญาจะมีโทษหนักขึ้นตามวรรคสอง)" },
+                { id: 81, category: CAT_8, section: "มาตรา 264", question: "ผู้ใดทำเอกสารปลอมขึ้นทั้งฉบับหรือแต่ส่วนหนึ่งส่วนใด เติมหรือตัดทอนข้อความ หรือแก้ไขด้วยประการใดๆ ในเอกสารที่แท้จริง โดยประการที่น่าจะเกิดความเสียหายแก่ผู้อื่นหรือประชาชน มีความผิดฐานใด?", options: ["ปลอมเอกสาร (มาตรา 264)", "ปลอมเอกสารสิทธิ (มาตรา 265)", "ใช้เอกสารปลอม (มาตรา 268)", "แจ้งให้เจ้าพนักงานจดข้อความอันเป็นเท็จ (มาตรา 267)"], answer: 0, explanation: "มาตรา 264 เป็นบทนิยามและความผิดฐานปลอมเอกสารทั่วไป" },
+                { id: 82, category: CAT_8, section: "มาตรา 374", question: "ผู้ใดเห็นผู้อื่นตกอยู่ในภยันตรายแห่งชีวิตซึ่งตนอาจช่วยได้โดยไม่ควรกลัวอันตรายแก่ตนเองหรือผู้อื่น แต่ไม่ช่วยตามความจำเป็น มีความผิดลหุโทษตามมาตราใด?", options: ["มาตรา 374", "มาตรา 390", "มาตรา 391", "มาตรา 393"], answer: 0, explanation: "มาตรา 374 ความผิดลหุโทษฐานไม่ช่วยผู้อื่นที่ตกอยู่ในภยันตรายแห่งชีวิต (เป็นการละเว้นการกระทำ)" },
+
+                // --- หมวด 9: จับคู่เลขมาตรากับตัวบทและหลักกฎหมาย ---
+                { id: 83, category: CAT_9, section: "มาตรา 59", question: "[จับคู่เลขมาตรา → ตัวบท] ประมวลกฎหมายอาญา 'มาตรา 59' บัญญัติหลักกฎหมายเรื่องใด?", options: ["ความรับผิดทางอาญา ต้องกระทำโดยเจตนา ประมาท และคำนิยามของการกระทำโดยเจตนา/ประมาท/งดเว้น", "การกระทำโดยพลาด", "การป้องกันโดยชอบด้วยกฎหมาย", "ตัวการร่วมกระทำความผิด"], answer: 0, explanation: "มาตรา 59 บัญญัติหลักความรับผิดทางอาญา นิยามเจตนา (ประสงค์ต่อผล/ย่อมเล็งเห็นผล) นิยามประมาท และการกระทำโดยงดเว้น" },
+                { id: 84, category: CAT_9, section: "มาตรา 60", question: "[จับคู่เลขมาตรา → ตัวบท] ประมวลกฎหมายอาญา 'มาตรา 60' บัญญัติหลักกฎหมายเรื่องใด?", options: ["สำคัญผิดในตัวบุคคล", "กระทำโดยพลาด", "สำคัญผิดในข้อเท็จจริง", "ไม่รู้กฎหมายแก้ตัวไม่ได้"], answer: 1, explanation: "มาตรา 60 บัญญัติเรื่อง 'การกระทำโดยพลาด' (เจตนาทำต่อคนหนึ่ง แต่ผลเกิดแก่อีกคนหนึ่งโดยพลาดไป)" },
+                { id: 85, category: CAT_9, section: "มาตรา 61", question: "[จับคู่ตัวบท → เลขมาตรา] หลักกฎหมายเรื่อง 'การสำคัญผิดในตัวบุคคล' บัญญัติไว้ในมาตราใด?", options: ["มาตรา 60", "มาตรา 61", "มาตรา 62", "มาตรา 63"], answer: 1, explanation: "มาตรา 61 บัญญัติเรื่องการสำคัญผิดในตัวบุคคล จะยกขึ้นเป็นข้อแก้ตัวว่ามิได้กระทำโดยเจตนาไม่ได้" },
+                { id: 86, category: CAT_9, section: "มาตรา 62", question: "[จับคู่ตัวบท → เลขมาตรา] หลักกฎหมายเรื่อง 'การสำคัญผิดในข้อเท็จจริง' บัญญัติไว้ในมาตราใด?", options: ["มาตรา 61", "มาตรา 62", "มาตรา 63", "มาตรา 64"], answer: 1, explanation: "มาตรา 62 บัญญัติเรื่องการสำคัญผิดในข้อเท็จจริง (เช่น ป้องกันโดยสำคัญผิด)" },
+                { id: 87, category: CAT_9, section: "มาตรา 63", question: "[จับคู่เลขมาตรา → ตัวบท] ประมวลกฎหมายอาญา 'มาตรา 63' บัญญัติหลักกฎหมายเรื่องใด?", options: ["ผลธรรมดา (ผลที่ทำให้ผู้กระทำต้องรับโทษหนักขึ้น ต้องเป็นผลที่ตามธรรมดาย่อมเกิดขึ้นได้)", "ความไม่รู้กฎหมาย", "การกระทำด้วยความจำเป็น", "การพยายามกระทำความผิด"], answer: 0, explanation: "มาตรา 63 บัญญัติหลัก 'ผลธรรมดา' (Direct & Natural Consequence)" },
+                { id: 88, category: CAT_9, section: "มาตรา 67", question: "[จับคู่ตัวบท → เลขมาตรา] หลักกฎหมายเรื่อง 'การกระทำความผิดด้วยความจำเป็น' บัญญัติไว้ในมาตราใด?", options: ["มาตรา 65", "มาตรา 67", "มาตรา 68", "มาตรา 72"], answer: 1, explanation: "มาตรา 67 บัญญัติเรื่องการกระทำความผิดด้วยความจำเป็น (อยู่ในที่บังคับ หรือเพื่อให้พ้นภยันตรายที่ใกล้จะถึง)" },
+                { id: 89, category: CAT_9, section: "มาตรา 68", question: "[จับคู่ตัวบท → เลขมาตรา] หลักกฎหมายเรื่อง 'การป้องกันโดยชอบด้วยกฎหมาย' บัญญัติไว้ในมาตราใด?", options: ["มาตรา 67", "มาตรา 68", "มาตรา 69", "มาตรา 70"], answer: 1, explanation: "มาตรา 68 บัญญัติเรื่องการป้องกันโดยชอบด้วยกฎหมาย ซึ่งผู้กระทำไม่มีความผิด" },
+                { id: 90, category: CAT_9, section: "มาตรา 72", question: "[จับคู่ตัวบท → เลขมาตรา] หลักกฎหมายเรื่อง 'การกระทำความผิดโดยบันดาลโทสะ' บัญญัติไว้ในมาตราใด?", options: ["มาตรา 69", "มาตรา 71", "มาตรา 72", "มาตรา 78"], answer: 2, explanation: "มาตรา 72 บัญญัติเรื่องการกระทำความผิดโดยบันดาลโทสะเพราะถูกข่มเหงอย่างร้ายแรงด้วยเหตุอันไม่เป็นธรรม" },
+                { id: 91, category: CAT_9, section: "มาตรา 80", question: "[จับคู่ตัวบท → เลขมาตรา] หลักกฎหมายเรื่อง 'การพยายามกระทำความผิด' บัญญัติไว้ในมาตราใด?", options: ["มาตรา 80", "มาตรา 81", "มาตรา 82", "มาตรา 83"], answer: 0, explanation: "มาตรา 80 บัญญัติเรื่องการพยายามกระทำความผิด (ลงมือแล้วแต่ไม่ตลอด หรือตลอดแล้วแต่ไม่บรรลุผล)" },
+                { id: 92, category: CAT_9, section: "มาตรา 82", question: "[จับคู่เลขมาตรา → ตัวบท] ประมวลกฎหมายอาญา 'มาตรา 82' บัญญัติหลักกฎหมายเรื่องใด?", options: ["พยายามกระทำความผิดที่ไม่อาจบรรลุผลได้อย่างแน่แท้", "การยับยั้งเสียเองหรือกลับใจแก้ไขมิให้การกระทำบรรลุผล", "ตัวการร่วม", "ผู้สนับสนุน"], answer: 1, explanation: "มาตรา 82 ผู้พยายามกระทำความผิดที่ยับยั้งเสียเองหรือกลับใจแก้ไข ไม่ต้องรับโทษสำหรับการพยายามกระทำความผิดนั้น" },
+                { id: 93, category: CAT_9, section: "มาตรา 83", question: "[จับคู่ตัวบท → เลขมาตรา] หลักกฎหมายเรื่อง 'ตัวการ' ร่วมกระทำความผิด บัญญัติไว้ในมาตราใด?", options: ["มาตรา 83", "มาตรา 84", "มาตรา 85", "มาตรา 86"], answer: 0, explanation: "มาตรา 83 บัญญัติเรื่องตัวการในการกระทำความผิด" },
+                { id: 94, category: CAT_9, section: "มาตรา 84", question: "[จับคู่ตัวบท → เลขมาตรา] หลักกฎหมายเรื่อง 'ผู้ใช้ให้กระทำความผิด' บัญญัติไว้ในมาตราใด?", options: ["มาตรา 83", "มาตรา 84", "มาตรา 85", "มาตรา 86"], answer: 1, explanation: "มาตรา 84 บัญญัติเรื่องผู้ใช้ให้กระทำความผิด" },
+                { id: 95, category: CAT_9, section: "มาตรา 86", question: "[จับคู่ตัวบท → เลขมาตรา] หลักกฎหมายเรื่อง 'ผู้สนับสนุน' บัญญัติไว้ในมาตราใด?", options: ["มาตรา 83", "มาตรา 84", "มาตรา 85", "มาตรา 86"], answer: 3, explanation: "มาตรา 86 บัญญัติเรื่องผู้สนับสนุนในการกระทำความผิด" },
+                { id: 96, category: CAT_9, section: "มาตรา 90", question: "[จับคู่เลขมาตรา → ตัวบท] ประมวลกฎหมายอาญา 'มาตรา 90' บัญญัติหลักกฎหมายเรื่องใด?", options: ["กรรมเดียวเป็นความผิดต่อกฎหมายหลายบท ให้ใช้กฎหมายบทที่มีโทษหนักที่สุดลงโทษ", "หลายกรรมต่างกัน ให้ลงโทษทุกกรรมเป็นกระทงความผิดไป", "การเพิ่มโทษผู้กระทำความผิดอีก", "อายุความฟ้องคดีอาญา"], answer: 0, explanation: "มาตรา 90 บัญญัติเรื่องกรรมเดียวผิดกฎหมายหลายบท" },
+                { id: 97, category: CAT_9, section: "มาตรา 288", question: "[จับคู่ตัวบท → เลขมาตรา] ความผิดฐาน 'ฆ่าผู้อื่นโดยเจตนา' บัญญัติไว้ในมาตราใด?", options: ["มาตรา 288", "มาตรา 289", "มาตรา 290", "มาตรา 291"], answer: 0, explanation: "มาตรา 288 ผู้ใดฆ่าผู้อื่น ต้องระวางโทษประหารชีวิต จำคุกตลอดชีวิต หรือจำคุกตั้งแต่ 15 ปีถึง 20 ปี" },
+                { id: 98, category: CAT_9, section: "มาตรา 334", question: "[จับคู่ตัวบท → เลขมาตรา] ความผิดฐาน 'ลักทรัพย์' บททั่วไป บัญญัติไว้ในมาตราใด?", options: ["มาตรา 334", "มาตรา 336", "มาตรา 339", "มาตรา 352"], answer: 0, explanation: "มาตรา 334 บัญญัติความผิดฐานลักทรัพย์" },
+                { id: 99, category: CAT_9, section: "มาตรา 339", question: "[จับคู่ตัวบท → เลขมาตรา] ความผิดฐาน 'ชิงทรัพย์' บัญญัติไว้ในมาตราใด?", options: ["มาตรา 336", "มาตรา 337", "มาตรา 339", "มาตรา 340"], answer: 2, explanation: "มาตรา 339 บัญญัติความผิดฐานชิงทรัพย์" },
+                { id: 100, category: CAT_9, section: "มาตรา 352", question: "[จับคู่ตัวบท → เลขมาตรา] ความผิดฐาน 'ยักยอกทรัพย์' บัญญัติไว้ในมาตราใด?", options: ["มาตรา 334", "มาตรา 341", "มาตรา 352", "มาตรา 357"], answer: 2, explanation: "มาตรา 352 บัญญัติความผิดฐานยักยอกทรัพย์" }
+            ];
+
+            var STORAGE = {
+                BANK: "test41216_offline_bank_v1",
+                STATS: "test41216_offline_stats_v1",
+                PREFS: "test41216_offline_prefs_v1",
+                SESSION: "test41216_offline_session_v1"
+            };
+
+            var state = {
+                questions: [],
+                stats: { totalAnswered: 0, totalCorrect: 0, wrongIds: [], byCategory: {} },
+                prefs: { darkMode: false, fontScale: 1, lockMode: false },
+                session: {
+                    active: false,
+                    mode: "practice",
+                    items: [],
+                    currentIndex: 0,
+                    answers: {},
+                    flagged: {},
+                    timerId: null,
+                    elapsedSeconds: 0,
+                    remainingSeconds: 0
+                },
+                wakeLock: null,
+                confirmAction: null
+            };
+
+            function $(id) {
+                return document.getElementById(id);
+            }
+
+            function readStorage(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function writeStorage(key, val) {
+                try {
+                    window.localStorage.setItem(key, val);
+                } catch (e) {}
+            }
+
+            function removeStorage(key) {
+                try {
+                    window.localStorage.removeItem(key);
+                } catch (e) {}
+            }
+
+            function escHtml(str) {
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function shuffle(arr) {
+                var a = arr.slice();
+                for (var i = a.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var tmp = a[i];
+                    a[i] = a[j];
+                    a[j] = tmp;
+                }
+                return a;
+            }
+
+            function toast(msg, type) {
+                var wrap = $("toastWrap");
+                var div = document.createElement("div");
+                div.className = "toast-item " + (type || "");
+                div.textContent = msg;
+                wrap.appendChild(div);
+                setTimeout(function () {
+                    div.style.opacity = "0";
+                    setTimeout(function () {
+                        if (div.parentNode) div.parentNode.removeChild(div);
+                    }, 300);
+                }, 3000);
+            }
+
+            function openConfirm(title, msg, onOk) {
+                $("confirmTitle").textContent = title;
+                $("confirmMsg").textContent = msg;
+                state.confirmAction = onOk;
+                $("confirmModal").classList.remove("hidden");
+            }
+
+            function closeConfirm() {
+                $("confirmModal").classList.add("hidden");
+                state.confirmAction = null;
+            }
+
+            // ==================== PREFS & LOCK MODE ====================
+            function loadPrefs() {
+                var raw = readStorage(STORAGE.PREFS);
+                if (raw) {
+                    try {
+                        var parsed = JSON.parse(raw);
+                        if (typeof parsed.darkMode === "boolean") state.prefs.darkMode = parsed.darkMode;
+                        if (typeof parsed.fontScale === "number") state.prefs.fontScale = parsed.fontScale;
+                        if (typeof parsed.lockMode === "boolean") state.prefs.lockMode = parsed.lockMode;
+                    } catch (e) {}
+                }
+            }
+
+            function savePrefs() {
+                writeStorage(STORAGE.PREFS, JSON.stringify(state.prefs));
+            }
+
+            function applyPrefs() {
+                if (state.prefs.darkMode) {
+                    document.documentElement.classList.add("dark");
+                    $("btnThemeToggle").textContent = "☀️ ธีมสว่าง";
+                } else {
+                    document.documentElement.classList.remove("dark");
+                    $("btnThemeToggle").textContent = "🌙 ธีมมืด";
+                }
+                document.documentElement.style.setProperty("--font-scale", String(state.prefs.fontScale));
+                updateLockUI();
+            }
+
+            function updateLockUI() {
+                var locked = !!state.prefs.lockMode;
+                var label = locked ? "🔒 ล็อคแอปอยู่" : "🔓 ปลดล็อค";
+                ["btnLockApp", "btnLockQuiz"].forEach(function (id) {
+                    var btn = $(id);
+                    if (!btn) return;
+                    btn.textContent = label;
+                    if (locked) btn.classList.add("locked");
+                    else btn.classList.remove("locked");
+                });
+                var qBtn = $("btnQuickLock");
+                if (qBtn) {
+                    if (locked) {
+                        qBtn.innerHTML = "<strong>🔒 ล็อคแอปทำงานอยู่ (แตะปลดล็อค)</strong><span>เปิดจอค้าง + กันปิดแท็บ + บันทึกอัตโนมัติ</span>";
+                    } else {
+                        qBtn.innerHTML = "<strong>🔒 เปิดโหมดล็อคแอป (กันปิดจอ)</strong><span>เปิดจอค้าง + กู้คืนข้อสอบอัตโนมัติ</span>";
+                    }
+                }
+                $("lockBanner").style.display = locked ? "block" : "none";
+            }
+
+            function requestWakeLock() {
+                var statusEl = $("wakeStatusText");
+                if (!("wakeLock" in navigator)) {
+                    if (statusEl) statusEl.innerHTML = "<strong>สถานะป้องกัน:</strong> บันทึกอัตโนมัติทำงานอยู่";
+                    return;
+                }
+                navigator.wakeLock.request("screen").then(function (sentinel) {
+                    state.wakeLock = sentinel;
+                    if (statusEl) statusEl.innerHTML = "<strong>สถานะจอ:</strong> เปิดสว่างค้าง (Wake Lock)";
+                    sentinel.addEventListener("release", function () {
+                        if (statusEl && state.prefs.lockMode) {
+                            statusEl.innerHTML = "<strong>สถานะจอ:</strong> รอการกลับมาที่หน้าจอ";
+                        }
+                    });
+                }).catch(function () {
+                    if (statusEl) statusEl.innerHTML = "<strong>สถานะป้องกัน:</strong> บันทึกอัตโนมัติทำงานอยู่";
+                });
+            }
+
+            function releaseWakeLock() {
+                if (state.wakeLock) {
+                    state.wakeLock.release().catch(function () {});
+                    state.wakeLock = null;
+                }
+            }
+
+            function toggleLockMode() {
+                state.prefs.lockMode = !state.prefs.lockMode;
+                savePrefs();
+                updateLockUI();
+                if (state.prefs.lockMode) {
+                    try {
+                        window.history.pushState({ locked: true }, "", window.location.href);
+                    } catch (e) {}
+                    requestWakeLock();
+                    saveSessionSnapshot();
+                    toast("🔒 เปิดโหมดล็อคแอปแล้ว: ป้องกันปิดหน้าจอและบันทึกอัตโนมัติ", "ok");
+                } else {
+                    releaseWakeLock();
+                    toast("🔓 ปลดล็อคแอปเรียบร้อยแล้ว", "");
+                }
+            }
+
+            function setupLockListeners() {
+                window.addEventListener("beforeunload", function (e) {
+                    if (state.prefs.lockMode || state.session.active) {
+                        saveSessionSnapshot();
+                        e.preventDefault();
+                        e.returnValue = "";
+                    }
+                });
+
+                document.addEventListener("visibilitychange", function () {
+                    if (document.visibilityState === "hidden") {
+                        if (state.session.active) saveSessionSnapshot();
+                    } else if (document.visibilityState === "visible") {
+                        if (state.prefs.lockMode) requestWakeLock();
+                    }
+                });
+
+                window.addEventListener("pagehide", function () {
+                    if (state.session.active) saveSessionSnapshot();
+                });
+
+                window.addEventListener("popstate", function () {
+                    if (state.prefs.lockMode || state.session.active) {
+                        try {
+                            window.history.pushState({ locked: true }, "", window.location.href);
+                        } catch (e) {}
+                        toast("🔒 โหมดล็อคแอปป้องกันการปัดย้อนกลับอัตโนมัติ", "");
+                    }
+                });
+            }
+
+            // ==================== DATA & STORAGE ====================
+            function loadQuestions() {
+                var raw = readStorage(STORAGE.BANK);
+                if (raw) {
+                    try {
+                        var parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            state.questions = parsed;
+                            return;
+                        }
+                    } catch (e) {}
+                }
+                state.questions = JSON.parse(JSON.stringify(EMBEDDED_QUESTIONS));
+                saveQuestions();
+            }
+
+            function saveQuestions() {
+                writeStorage(STORAGE.BANK, JSON.stringify(state.questions));
+            }
+
+            function loadStats() {
+                var raw = readStorage(STORAGE.STATS);
+                if (raw) {
+                    try {
+                        var parsed = JSON.parse(raw);
+                        state.stats.totalAnswered = parsed.totalAnswered || 0;
+                        state.stats.totalCorrect = parsed.totalCorrect || 0;
+                        state.stats.wrongIds = Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [];
+                        state.stats.byCategory = parsed.byCategory || {};
+                    } catch (e) {}
+                }
+            }
+
+            function saveStats() {
+                writeStorage(STORAGE.STATS, JSON.stringify(state.stats));
+            }
+
+            function saveSessionSnapshot() {
+                if (!state.session.active || !state.session.items.length) return;
+                var snap = {
+                    savedAt: Date.now(),
+                    mode: state.session.mode,
+                    items: state.session.items,
+                    currentIndex: state.session.currentIndex,
+                    answers: state.session.answers,
+                    flagged: state.session.flagged,
+                    elapsedSeconds: state.session.elapsedSeconds,
+                    remainingSeconds: state.session.remainingSeconds
+                };
+                writeStorage(STORAGE.SESSION, JSON.stringify(snap));
+            }
+
+            function restoreSessionIfAny() {
+                var raw = readStorage(STORAGE.SESSION);
+                if (!raw) return;
+                try {
+                    var snap = JSON.parse(raw);
+                    if (!snap || !Array.isArray(snap.items) || !snap.items.length) return;
+                    if (Date.now() - (snap.savedAt || 0) > 48 * 3600 * 1000) {
+                        removeStorage(STORAGE.SESSION);
+                        return;
+                    }
+                    state.session = {
+                        active: true,
+                        mode: snap.mode || "practice",
+                        items: snap.items,
+                        currentIndex: Math.min(snap.items.length - 1, Math.max(0, snap.currentIndex || 0)),
+                        answers: snap.answers || {},
+                        flagged: snap.flagged || {},
+                        timerId: null,
+                        elapsedSeconds: snap.elapsedSeconds || 0,
+                        remainingSeconds: snap.remainingSeconds || (snap.items.length * 60)
+                    };
+                    showView("quiz");
+                    startTimer();
+                    renderQuestion();
+                    toast("🔄 กู้คืนสถานะการทำข้อสอบล่าสุดอัตโนมัติ", "ok");
+                } catch (e) {
+                    removeStorage(STORAGE.SESSION);
+                }
+            }
+
+            // ==================== NAVIGATION ====================
+            function showView(viewId) {
+                if (viewId !== "quiz" && state.session.timerId) {
+                    clearInterval(state.session.timerId);
+                    state.session.timerId = null;
+                }
+                ["Home", "Quiz", "Results", "Manage"].forEach(function (name) {
+                    var el = $("view" + name);
+                    if (el) {
+                        if (name.toLowerCase() === viewId.toLowerCase()) el.classList.remove("hidden");
+                        else el.classList.add("hidden");
+                    }
+                });
+                if (viewId === "home") renderHome();
+                if (viewId === "manage") renderManage();
+                window.scrollTo(0, 0);
+            }
+
+            // ==================== HOME VIEW ====================
+            function getCategoryMap() {
+                var map = {};
+                state.questions.forEach(function (q) {
+                    var c = q.category || "หมวดทั่วไป";
+                    map[c] = (map[c] || 0) + 1;
+                });
+                return map;
+            }
+
+            function renderHome() {
+                var total = state.questions.length;
+                $("headerCountBadge").textContent = "คลังข้อสอบ " + total + " ข้อ (ออฟไลน์พร้อม)";
+                $("kpiTotal").textContent = total + " ข้อ";
+                $("quickAllCount").textContent = total;
+                $("kpiAnswered").textContent = state.stats.totalAnswered + " ข้อ";
+
+                var acc = state.stats.totalAnswered > 0
+                    ? Math.round((state.stats.totalCorrect / state.stats.totalAnswered) * 100)
+                    : 0;
+                $("kpiAccuracy").textContent = acc + "%";
+
+                var validWrong = state.stats.wrongIds.filter(function (id) {
+                    return state.questions.some(function (q) { return String(q.id) === String(id); });
+                });
+                state.stats.wrongIds = validWrong;
+                $("kpiWrong").textContent = validWrong.length + " ข้อ";
+                $("quickWrongCount").textContent = validWrong.length;
+                $("btnWrongCountLabel").textContent = validWrong.length;
+                $("btnQuickWrong").disabled = validWrong.length === 0;
+                $("btnStartWrongCustom").disabled = validWrong.length === 0;
+
+                // Categories list
+                var catMap = getCategoryMap();
+                var catKeys = Object.keys(catMap);
+                var listHtml = catKeys.map(function (cat) {
+                    return '<label class="cat-item">' +
+                        '<input type="checkbox" class="cat-chk" value="' + escHtml(cat) + '" checked>' +
+                        '<span><strong>' + escHtml(cat) + '</strong> <span style="color:var(--text-muted);">(' + catMap[cat] + ' ข้อ)</span></span>' +
+                        '</label>';
+                }).join("");
+                $("categoryList").innerHTML = listHtml;
+
+                document.querySelectorAll(".cat-chk").forEach(function (chk) {
+                    chk.addEventListener("change", updateCatHint);
+                });
+                updateCatHint();
+
+                // Category Accuracy Sidebar
+                var statsHtml = catKeys.map(function (cat) {
+                    var st = state.stats.byCategory[cat] || { answered: 0, correct: 0 };
+                    var pct = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : 0;
+                    var shortTitle = cat.split(":")[0];
+                    return '<div>' +
+                        '<div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:3px;">' +
+                        '<span><strong>' + escHtml(shortTitle) + '</strong></span>' +
+                        '<span style="color:var(--text-muted);">' + st.correct + '/' + st.answered + ' (' + pct + '%)</span>' +
+                        '</div>' +
+                        '<div style="height:6px; background:var(--border-color); border-radius:999px; overflow:hidden;">' +
+                        '<div style="height:100%; width:' + pct + '%; background:' + (pct >= 60 ? '#16a34a' : '#c59b27') + ';"></div>' +
+                        '</div></div>';
+                }).join("");
+                $("homeCatStats").innerHTML = statsHtml;
+            }
+
+            function getSelectedCats() {
+                var arr = [];
+                document.querySelectorAll(".cat-chk:checked").forEach(function (el) {
+                    arr.push(el.value);
+                });
+                return arr;
+            }
+
+            function updateCatHint() {
+                var sel = getSelectedCats();
+                var count = state.questions.filter(function (q) {
+                    return sel.indexOf(q.category) !== -1;
+                }).length;
+                $("selectedCatHint").textContent = "เลือกไว้ " + sel.length + " หมวดหมู่ • พบข้อสอบทั้งหมด " + count + " ข้อ";
+            }
+
+            // ==================== QUIZ ENGINE ====================
+            function startQuiz(options) {
+                var opts = options || {};
+                var mode = opts.mode || document.querySelector('input[name="quizMode"]:checked').value;
+                var shuffleQ = typeof opts.shuffleQ === "boolean" ? opts.shuffleQ : $("chkShuffleQ").checked;
+                var shuffleOpt = typeof opts.shuffleOpt === "boolean" ? opts.shuffleOpt : $("chkShuffleOpt").checked;
+                var limit = opts.limit || $("selectLimit").value;
+
+                var pool = [];
+                if (opts.customPool) {
+                    pool = opts.customPool.slice();
+                } else if (opts.wrongOnly) {
+                    pool = state.questions.filter(function (q) {
+                        return state.stats.wrongIds.some(function (wid) { return String(wid) === String(q.id); });
+                    });
+                    if (!pool.length) {
+                        toast("ยังไม่มีประวัติข้อที่เคยตอบผิดครับ", "");
+                        return;
+                    }
+                } else {
+                    var cats = opts.categories || getSelectedCats();
+                    if (!cats.length) {
+                        toast("กรุณาเลือกหมวดหมู่อย่างน้อย 1 หมวด", "err");
+                        return;
+                    }
+                    pool = state.questions.filter(function (q) {
+                        return cats.indexOf(q.category) !== -1;
+                    });
+                }
+
+                if (!pool.length) {
+                    toast("ไม่พบข้อสอบในเงื่อนไขที่เลือก", "err");
+                    return;
+                }
+
+                if (shuffleQ) pool = shuffle(pool);
+                if (limit !== "ALL" && !opts.wrongOnly && !opts.customPool) {
+                    var n = parseInt(limit, 10);
+                    if (!isNaN(n) && n > 0) pool = pool.slice(0, n);
+                }
+
+                var prepared = pool.map(function (q) {
+                    var mapped = q.options.map(function (text, idx) {
+                        return { text: text, orig: idx };
+                    });
+                    var finalOpts = shuffleOpt ? shuffle(mapped) : mapped;
+                    var ansIdx = 0;
+                    for (var i = 0; i < finalOpts.length; i++) {
+                        if (finalOpts[i].orig === q.answer) {
+                            ansIdx = i;
+                            break;
+                        }
+                    }
+                    return {
+                        id: q.id,
+                        category: q.category,
+                        section: q.section,
+                        question: q.question,
+                        explanation: q.explanation,
+                        displayOptions: finalOpts.map(function (o) { return o.text; }),
+                        displayAnswer: ansIdx
+                    };
+                });
+
+                var mins = parseInt($("inputMinutes").value, 10) || prepared.length;
+                state.session = {
+                    active: true,
+                    mode: mode,
+                    items: prepared,
+                    currentIndex: 0,
+                    answers: {},
+                    flagged: {},
+                    timerId: null,
+                    elapsedSeconds: 0,
+                    remainingSeconds: mins * 60
+                };
+
+                try {
+                    window.history.pushState({ locked: true }, "", window.location.href);
+                } catch (e) {}
+
+                saveSessionSnapshot();
+                showView("quiz");
+                startTimer();
+                renderQuestion();
+            }
+
+            function startTimer() {
+                if (state.session.timerId) clearInterval(state.session.timerId);
+                updateTimerUI();
+                state.session.timerId = setInterval(function () {
+                    state.session.elapsedSeconds++;
+                    if (state.session.mode === "exam") {
+                        state.session.remainingSeconds--;
+                        if (state.session.remainingSeconds <= 0) {
+                            clearInterval(state.session.timerId);
+                            state.session.timerId = null;
+                            toast("หมดเวลาสอบแล้ว ระบบกำลังตรวจคำตอบ...", "");
+                            finishQuiz();
+                            return;
+                        }
+                    }
+                    updateTimerUI();
+                    if (state.session.elapsedSeconds % 5 === 0) {
+                        saveSessionSnapshot();
+                    }
+                }, 1000);
+            }
+
+            function updateTimerUI() {
+                var secs = state.session.mode === "exam"
+                    ? Math.max(0, state.session.remainingSeconds)
+                    : state.session.elapsedSeconds;
+                var m = String(Math.floor(secs / 60)).padStart(2, "0");
+                var s = String(secs % 60).padStart(2, "0");
+                $("timerLabel").textContent = state.session.mode === "exam" ? "เวลาที่เหลือ:" : "เวลาที่ใช้:";
+                $("timerDisplay").textContent = m + ":" + s;
+                if (state.session.mode === "exam" && secs <= 60) {
+                    $("timerPill").classList.add("urgent");
+                } else {
+                    $("timerPill").classList.remove("urgent");
+                }
+            }
+
+            function renderQuestion() {
+                var idx = state.session.currentIndex;
+                var total = state.session.items.length;
+                var q = state.session.items[idx];
+                var userAns = state.session.answers[idx];
+                var isAnswered = userAns !== undefined;
+
+                $("quizModeTitle").textContent = state.session.mode === "practice"
+                    ? "🎓 โหมดฝึกซ้อม (ตรวจเฉลยทันที)"
+                    : "⏱️ โหมดจับเวลาสอบจริง";
+                $("qIndexText").textContent = idx + 1;
+                $("qTotalText").textContent = total;
+                $("qTotalText2").textContent = total;
+                $("qAnsweredText").textContent = Object.keys(state.session.answers).length;
+                $("quizProgressFill").style.width = (((idx + 1) / total) * 100) + "%";
+
+                $("qCatBadge").textContent = q.category;
+                var hideSec = (state.session.mode === "practice" && !isAnswered && q.category.indexOf("หมวด 9") !== -1);
+                if (q.section && !hideSec && state.session.mode === "practice") {
+                    $("qSecBadge").textContent = q.section;
+                    $("qSecBadge").classList.remove("hidden");
+                } else {
+                    $("qSecBadge").classList.add("hidden");
+                }
+
+                var isFlagged = !!state.session.flagged[idx];
+                $("btnFlagQ").textContent = isFlagged ? "🚩 ปักธงไว้แล้ว" : "🔖 ปักธงทบทวน";
+                $("btnFlagQ").style.borderColor = isFlagged ? "#f59e0b" : "";
+
+                $("qPromptText").textContent = (idx + 1) + ". " + q.question;
+
+                var letters = ["ก", "ข", "ค", "ง", "จ"];
+                var optsHtml = q.displayOptions.map(function (optText, optIdx) {
+                    var cls = "opt-btn";
+                    if (state.session.mode === "practice" && isAnswered) {
+                        if (optIdx === q.displayAnswer) cls += " correct";
+                        else if (optIdx === userAns) cls += " wrong";
+                        else cls += " dimmed";
+                    } else if (optIdx === userAns) {
+                        cls += " selected";
+                    }
+                    return '<button type="button" class="' + cls + '" data-opt="' + optIdx + '">' +
+                        '<span class="opt-letter">' + (letters[optIdx] || (optIdx + 1)) + '</span>' +
+                        '<span>' + escHtml(optText) + '</span>' +
+                        '</button>';
+                }).join("");
+                $("qOptionsContainer").innerHTML = optsHtml;
+
+                document.querySelectorAll("#qOptionsContainer .opt-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        var chosen = parseInt(btn.getAttribute("data-opt"), 10);
+                        selectOption(chosen);
+                    });
+                });
+
+                var expBox = $("qExpContainer");
+                if (state.session.mode === "practice" && isAnswered) {
+                    var ok = userAns === q.displayAnswer;
+                    expBox.classList.remove("hidden");
+                    if (ok) expBox.classList.remove("is-wrong");
+                    else expBox.classList.add("is-wrong");
+                    $("qExpStatus").textContent = ok
+                        ? "✅ ถูกต้อง! ยอดเยี่ยมมากครับ"
+                        : "❌ ยังไม่ถูกต้อง — คำตอบที่ถูกคือข้อ " + letters[q.displayAnswer] + ".";
+                    $("qExpSec").textContent = "หลักกฎหมายอ้างอิง: " + (q.section || "-");
+                    $("qExpDetail").textContent = q.explanation || "";
+                } else {
+                    expBox.classList.add("hidden");
+                }
+
+                $("btnPrevQ").disabled = idx === 0;
+                $("btnNextQ").textContent = idx === total - 1 ? "ส่งกระดาษคำตอบ ✓" : "ข้อถัดไป →";
+            }
+
+            function selectOption(optIdx) {
+                var idx = state.session.currentIndex;
+                var q = state.session.items[idx];
+                if (!q || optIdx >= q.displayOptions.length) return;
+                if (state.session.mode === "practice" && state.session.answers[idx] !== undefined) return;
+                state.session.answers[idx] = optIdx;
+                saveSessionSnapshot();
+                renderQuestion();
+            }
+
+            function openNavigator() {
+                var gridHtml = state.session.items.map(function (q, i) {
+                    var ans = state.session.answers[i];
+                    var cls = "nav-cell";
+                    if (ans !== undefined) {
+                        if (state.session.mode === "practice") {
+                            cls += (ans === q.displayAnswer) ? " ans-ok" : " ans-no";
+                        } else {
+                            cls += " ans-ok";
+                        }
+                    }
+                    if (state.session.flagged[i]) cls += " flagged";
+                    if (i === state.session.currentIndex) cls += " current";
+                    return '<button type="button" class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
+                }).join("");
+                $("navGrid").innerHTML = gridHtml;
+                document.querySelectorAll("#navGrid .nav-cell").forEach(function (cell) {
+                    cell.addEventListener("click", function () {
+                        state.session.currentIndex = parseInt(cell.getAttribute("data-jump"), 10);
+                        $("navModal").classList.add("hidden");
+                        saveSessionSnapshot();
+                        renderQuestion();
+                    });
+                });
+                $("navModal").classList.remove("hidden");
+            }
+
+            function finishQuiz() {
+                if (state.session.timerId) {
+                    clearInterval(state.session.timerId);
+                    state.session.timerId = null;
+                }
+                state.session.active = false;
+                removeStorage(STORAGE.SESSION);
+
+                var correct = 0;
+                var catSum = {};
+
+                state.session.items.forEach(function (q, idx) {
+                    var uAns = state.session.answers[idx];
+                    var ok = uAns === q.displayAnswer;
+                    if (ok) correct++;
+
+                    if (!catSum[q.category]) catSum[q.category] = { total: 0, correct: 0 };
+                    catSum[q.category].total++;
+                    if (ok) catSum[q.category].correct++;
+
+                    if (uAns !== undefined) {
+                        state.stats.totalAnswered++;
+                        if (ok) {
+                            state.stats.totalCorrect++;
+                            state.stats.wrongIds = state.stats.wrongIds.filter(function (id) {
+                                return String(id) !== String(q.id);
+                            });
+                        } else if (!state.stats.wrongIds.some(function (id) { return String(id) === String(q.id); })) {
+                            state.stats.wrongIds.push(q.id);
+                        }
+
+                        if (!state.stats.byCategory[q.category]) {
+                            state.stats.byCategory[q.category] = { answered: 0, correct: 0 };
+                        }
+                        state.stats.byCategory[q.category].answered++;
+                        if (ok) state.stats.byCategory[q.category].correct++;
+                    }
+                });
+
+                saveStats();
+
+                var total = state.session.items.length;
+                var pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+                $("resScore").textContent = correct + " / " + total;
+                $("resPercent").textContent = pct + "%";
+
+                var gradeEl = $("resGrade");
+                if (pct >= 80) {
+                    gradeEl.textContent = "ดีเยี่ยม (ระดับ H)";
+                    gradeEl.style.color = "var(--success)";
+                } else if (pct >= 60) {
+                    gradeEl.textContent = "สอบผ่านเกณฑ์ (ระดับ S)";
+                    gradeEl.style.color = "var(--gold)";
+                } else {
+                    gradeEl.textContent = "ควรทบทวนเพิ่ม (ระดับ U)";
+                    gradeEl.style.color = "var(--danger)";
+                }
+
+                var m = String(Math.floor(state.session.elapsedSeconds / 60)).padStart(2, "0");
+                var s = String(state.session.elapsedSeconds % 60).padStart(2, "0");
+                $("resTime").textContent = m + ":" + s;
+
+                $("resCatTableBody").innerHTML = Object.keys(catSum).map(function (cat) {
+                    var st = catSum[cat];
+                    var p = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+                    return '<tr>' +
+                        '<td>' + escHtml(cat) + '</td>' +
+                        '<td style="text-align:center;">' + st.correct + ' / ' + st.total + '</td>' +
+                        '<td style="text-align:right; font-weight:800; color:' + (p >= 60 ? 'var(--success)' : 'var(--danger)') + ';">' + p + '%</td>' +
+                        '</tr>';
+                }).join("");
+
+                $("btnResRetryWrong").classList.toggle("hidden", (total - correct) === 0);
+
+                showView("results");
+                renderResultReview("all");
+            }
+
+            function renderResultReview(filterType) {
+                var letters = ["ก", "ข", "ค", "ง", "จ"];
+                var items = state.session.items.map(function (q, idx) {
+                    return {
+                        q: q,
+                        idx: idx,
+                        userAns: state.session.answers[idx],
+                        flagged: !!state.session.flagged[idx]
+                    };
+                }).filter(function (row) {
+                    if (filterType === "wrong") return row.userAns !== row.q.displayAnswer;
+                    if (filterType === "flagged") return row.flagged;
+                    return true;
+                });
+
+                if (!items.length) {
+                    $("resReviewContainer").innerHTML = '<div style="padding:20px; text-align:center; color:var(--text-muted);">ไม่มีรายการในตัวกรองนี้ครับ</div>';
+                    return;
+                }
+
+                $("resReviewContainer").innerHTML = items.map(function (row) {
+                    var ok = row.userAns === row.q.displayAnswer;
+                    var uTxt = row.userAns !== undefined
+                        ? letters[row.userAns] + ". " + escHtml(row.q.displayOptions[row.userAns])
+                        : "ไม่ได้ตอบ";
+                    var cTxt = letters[row.q.displayAnswer] + ". " + escHtml(row.q.displayOptions[row.q.displayAnswer]);
+                    return '<div class="review-card ' + (ok ? '' : 'wrong') + '">' +
+                        '<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:0.78rem; margin-bottom:6px;">' +
+                        '<strong style="color:' + (ok ? 'var(--success)' : 'var(--danger)') + ';">ข้อที่ ' + (row.idx + 1) + ' • ' + (ok ? '✅ ตอบถูก' : '❌ ตอบผิด') + (row.flagged ? ' 🚩' : '') + '</strong>' +
+                        '<span class="badge badge-sec">' + escHtml(row.q.section || "-") + '</span>' +
+                        '</div>' +
+                        '<div style="font-weight:700; margin-bottom:8px;">' + escHtml(row.q.question) + '</div>' +
+                        '<div style="font-size:0.84rem; margin-bottom:4px;"><strong>คำตอบของคุณ:</strong> ' + uTxt + '</div>' +
+                        (!ok ? '<div style="font-size:0.84rem; color:var(--success); margin-bottom:6px;"><strong>เฉลยที่ถูกต้อง:</strong> ' + cTxt + '</div>' : '') +
+                        '<div style="font-size:0.82rem; background:var(--bg-subtle); padding:10px; border-radius:8px; color:var(--text-muted);">' +
+                        '<strong>คำอธิบายหลักกฎหมาย:</strong> ' + escHtml(row.q.explanation || "") +
+                        '</div></div>';
+                }).join("");
+            }
+
+            // ==================== MANAGE VIEW ====================
+            function renderManage() {
+                $("manageCount").textContent = state.questions.length;
+                var catMap = getCategoryMap();
+                var cats = Object.keys(catMap);
+
+                var sel = $("manageCatSelect");
+                var cur = sel.value;
+                sel.innerHTML = '<option value="ALL">ทุกหมวดหมู่ (' + cats.length + ' หมวด)</option>' +
+                    cats.map(function (c) {
+                        return '<option value="' + escHtml(c) + '">' + escHtml(c) + ' (' + catMap[c] + ')</option>';
+                    }).join("");
+                if (cats.indexOf(cur) !== -1) sel.value = cur;
+
+                $("addQCat").innerHTML = cats.map(function (c) {
+                    return '<option value="' + escHtml(c) + '">' + escHtml(c) + '</option>';
+                }).join("");
+
+                renderManageList();
+            }
+
+            function renderManageList() {
+                var catVal = $("manageCatSelect").value;
+                var kw = ($("manageSearchInput").value || "").trim().toLowerCase();
+                var letters = ["ก", "ข", "ค", "ง", "จ"];
+
+                var filtered = state.questions.filter(function (q) {
+                    if (catVal !== "ALL" && q.category !== catVal) return false;
+                    if (!kw) return true;
+                    return (
+                        String(q.section || "").toLowerCase().indexOf(kw) !== -1 ||
+                        String(q.question || "").toLowerCase().indexOf(kw) !== -1 ||
+                        String(q.explanation || "").toLowerCase().indexOf(kw) !== -1
+                    );
+                });
+
+                if (!filtered.length) {
+                    $("manageListContainer").innerHTML = '<div style="padding:24px; text-align:center; color:var(--text-muted);">ไม่พบข้อสอบที่ตรงกับคำค้นหา</div>';
+                    return;
+                }
+
+                $("manageListContainer").innerHTML = filtered.map(function (q, idx) {
+                    return '<div style="padding:12px 14px; border-bottom:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">' +
+                        '<div>' +
+                        '<div style="font-size:0.76rem; margin-bottom:4px;">' +
+                        '<strong>#' + (idx + 1) + '</strong> ' +
+                        '<span class="badge badge-sec">' + escHtml(q.section || "-") + '</span> ' +
+                        '<span style="color:var(--text-muted);">' + escHtml(q.category) + '</span>' +
+                        '</div>' +
+                        '<div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">' + escHtml(q.question) + '</div>' +
+                        '<div style="font-size:0.8rem; color:var(--success);">เฉลย: ' + letters[q.answer] + '. ' + escHtml(q.options[q.answer] || "") + '</div>' +
+                        '</div>' +
+                        '<button type="button" class="btn btn-outline btn-sm del-q-btn" data-del="' + escHtml(String(q.id)) + '" style="color:var(--danger);">ลบ</button>' +
+                        '</div>';
+                }).join("");
+
+                document.querySelectorAll(".del-q-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        var id = btn.getAttribute("data-del");
+                        openConfirm("ลบข้อสอบ?", "ต้องการลบข้อสอบข้อนี้ใช่หรือไม่?", function () {
+                            state.questions = state.questions.filter(function (item) {
+                                return String(item.id) !== String(id);
+                            });
+                            saveQuestions();
+                            renderManage();
+                            toast("ลบข้อสอบเรียบร้อยแล้ว", "");
+                        });
+                    });
+                });
+            }
+
+            // ==================== EVENT BINDINGS ====================
+            function bindEvents() {
+                $("brandHomeBtn").addEventListener("click", function () {
+                    if (state.session.active) {
+                        openConfirm("กลับหน้าหลัก?", "ต้องการออกจากห้องสอบกลับไปหน้าหลักหรือไม่?", function () {
+                            state.session.active = false;
+                            removeStorage(STORAGE.SESSION);
+                            showView("home");
+                        });
+                    } else {
+                        showView("home");
+                    }
+                });
+
+                $("btnLockApp").addEventListener("click", toggleLockMode);
+                $("btnLockQuiz").addEventListener("click", toggleLockMode);
+                $("btnQuickLock").addEventListener("click", toggleLockMode);
+
+                $("btnFontDec").addEventListener("click", function () {
+                    state.prefs.fontScale = Math.max(0.85, Math.round((state.prefs.fontScale - 0.1) * 100) / 100);
+                    savePrefs();
+                    applyPrefs();
+                });
+
+                $("btnFontInc").addEventListener("click", function () {
+                    state.prefs.fontScale = Math.min(1.35, Math.round((state.prefs.fontScale + 0.1) * 100) / 100);
+                    savePrefs();
+                    applyPrefs();
+                });
+
+                $("btnThemeToggle").addEventListener("click", function () {
+                    state.prefs.darkMode = !state.prefs.darkMode;
+                    savePrefs();
+                    applyPrefs();
+                });
+
+                $("btnOpenManage").addEventListener("click", function () { showView("manage"); });
+                $("btnManageCard").addEventListener("click", function () { showView("manage"); });
+                $("btnManageBack").addEventListener("click", function () { showView("home"); });
+
+                // Quick Starts
+                $("btnQuickAll").addEventListener("click", function () {
+                    startQuiz({ mode: "practice", categories: Object.keys(getCategoryMap()), limit: "ALL", shuffleQ: true });
+                });
+
+                $("btnQuickMatching").addEventListener("click", function () {
+                    startQuiz({ mode: "practice", categories: [CAT_9], limit: "ALL", shuffleQ: true });
+                });
+
+                $("btnQuickWrong").addEventListener("click", function () {
+                    startQuiz({ mode: "practice", wrongOnly: true, shuffleQ: true });
+                });
+
+                // Custom Quiz Controls
+                $("btnSelectOnlyMatch").addEventListener("click", function () {
+                    document.querySelectorAll(".cat-chk").forEach(function (c) {
+                        c.checked = (c.value === CAT_9);
+                    });
+                    updateCatHint();
+                });
+
+                $("btnSelectAllCats").addEventListener("click", function () {
+                    document.querySelectorAll(".cat-chk").forEach(function (c) { c.checked = true; });
+                    updateCatHint();
+                });
+
+                $("btnClearAllCats").addEventListener("click", function () {
+                    document.querySelectorAll(".cat-chk").forEach(function (c) { c.checked = false; });
+                    updateCatHint();
+                });
+
+                document.querySelectorAll('input[name="quizMode"]').forEach(function (radio) {
+                    radio.addEventListener("change", function () {
+                        var isExam = radio.value === "exam";
+                        $("examMinutesBox").classList.toggle("hidden", !isExam);
+                        $("modeCardPractice").classList.toggle("active", !isExam);
+                        $("modeCardExam").classList.toggle("active", isExam);
+                    });
+                });
+
+                $("btnStartCustom").addEventListener("click", function () {
+                    startQuiz();
+                });
+
+                $("btnStartWrongCustom").addEventListener("click", function () {
+                    startQuiz({ wrongOnly: true });
+                });
+
+                $("btnResetStats").addEventListener("click", function () {
+                    openConfirm("ล้างสถิติทั้งหมด?", "ประวัติคะแนนและรายการข้อที่ตอบผิดจะถูกรีเซ็ตเป็น 0 ยืนยันหรือไม่?", function () {
+                        state.stats = { totalAnswered: 0, totalCorrect: 0, wrongIds: [], byCategory: {} };
+                        saveStats();
+                        renderHome();
+                        toast("ล้างสถิติเรียบร้อยแล้ว", "");
+                    });
+                });
+
+                // Quiz Navigation
+                $("btnQuitQuiz").addEventListener("click", function () {
+                    openConfirm("ออกจากห้องสอบ?", "ความคืบหน้าของข้อสอบชุดนี้จะถูกล้างออก ต้องการกลับหน้าหลักหรือไม่?", function () {
+                        state.session.active = false;
+                        removeStorage(STORAGE.SESSION);
+                        showView("home");
+                    });
+                });
+
+                $("btnOpenNav").addEventListener("click", openNavigator);
+                $("btnCloseNav").addEventListener("click", function () { $("navModal").classList.add("hidden"); });
+
+                $("btnFlagQ").addEventListener("click", function () {
+                    var i = state.session.currentIndex;
+                    state.session.flagged[i] = !state.session.flagged[i];
+                    saveSessionSnapshot();
+                    renderQuestion();
+                });
+
+                $("btnPrevQ").addEventListener("click", function () {
+                    if (state.session.currentIndex > 0) {
+                        state.session.currentIndex--;
+                        saveSessionSnapshot();
+                        renderQuestion();
+                    }
+                });
+
+                $("btnNextQ").addEventListener("click", function () {
+                    if (state.session.currentIndex < state.session.items.length - 1) {
+                        state.session.currentIndex++;
+                        saveSessionSnapshot();
+                        renderQuestion();
+                    } else {
+                        confirmSubmit();
+                    }
+                });
+
+                $("btnSubmitQuiz").addEventListener("click", confirmSubmit);
+
+                function confirmSubmit() {
+                    var answered = Object.keys(state.session.answers).length;
+                    var total = state.session.items.length;
+                    var left = total - answered;
+                    var msg = left > 0
+                        ? "คุณตอบไปแล้ว " + answered + " จาก " + total + " ข้อ (ยังไม่ได้ตอบ " + left + " ข้อ) ต้องการส่งกระดาษคำตอบเลยหรือไม่?"
+                        : "คุณทำครบทั้ง " + total + " ข้อแล้ว ต้องการส่งกระดาษคำตอบเพื่อดูคะแนนหรือไม่?";
+                    openConfirm("ส่งกระดาษคำตอบ", msg, finishQuiz);
+                }
+
+                // Results Controls
+                $("btnResHome").addEventListener("click", function () { showView("home"); });
+                $("btnResPrint").addEventListener("click", function () { window.print(); });
+                $("btnResRetryWrong").addEventListener("click", function () {
+                    var wrongOrig = state.session.items
+                        .filter(function (q, idx) { return state.session.answers[idx] !== q.displayAnswer; })
+                        .map(function (q) {
+                            return state.questions.find(function (orig) { return String(orig.id) === String(q.id); }) || q;
+                        });
+                    if (!wrongOrig.length) {
+                        toast("คุณทำถูกทุกข้อในชุดนี้แล้วครับ!", "ok");
+                        return;
+                    }
+                    startQuiz({ customPool: wrongOrig, shuffleQ: true });
+                });
+
+                $("btnFilterAll").addEventListener("click", function () { renderResultReview("all"); });
+                $("btnFilterWrong").addEventListener("click", function () { renderResultReview("wrong"); });
+                $("btnFilterFlag").addEventListener("click", function () { renderResultReview("flagged"); });
+
+                // Manage Controls
+                $("manageCatSelect").addEventListener("change", renderManageList);
+                $("manageSearchInput").addEventListener("input", renderManageList);
+
+                $("btnAddQuestion").addEventListener("click", function () {
+                    var cat = $("addQCat").value;
+                    var sec = $("addQSec").value.trim() || "ทั่วไป";
+                    var prompt = $("addQPrompt").value.trim();
+                    var opts = [
+                        $("addQOpt0").value.trim(),
+                        $("addQOpt1").value.trim(),
+                        $("addQOpt2").value.trim(),
+                        $("addQOpt3").value.trim()
+                    ];
+                    var ans = parseInt($("addQAns").value, 10) || 0;
+                    var exp = $("addQExp").value.trim();
+
+                    if (!prompt || opts.some(function (o) { return !o; })) {
+                        toast("กรุณากรอกคำถามและตัวเลือกให้ครบทั้ง 4 ข้อ", "err");
+                        return;
+                    }
+
+                    state.questions.push({
+                        id: "custom_" + Date.now(),
+                        category: cat,
+                        section: sec,
+                        question: prompt,
+                        options: opts,
+                        answer: ans,
+                        explanation: exp
+                    });
+                    saveQuestions();
+                    ["addQSec", "addQPrompt", "addQOpt0", "addQOpt1", "addQOpt2", "addQOpt3", "addQExp"].forEach(function (id) {
+                        $(id).value = "";
+                    });
+                    renderManage();
+                    toast("เพิ่มข้อสอบใหม่เรียบร้อยแล้ว", "ok");
+                });
+
+                $("btnExportJson").addEventListener("click", function () {
+                    var data = JSON.stringify(state.questions, null, 2);
+                    var blob = new Blob([data], { type: "application/json;charset=utf-8;" });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement("a");
+                    a.href = url;
+                    a.download = "test41216-questions.json";
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                });
+
+                $("inputImportFile").addEventListener("change", function (e) {
+                    var file = e.target.files[0];
+                    if (!file) return;
+                    var reader = new FileReader();
+                    reader.onload = function (ev) {
+                        $("txtImportJson").value = ev.target.result;
+                        importJsonText();
+                    };
+                    reader.readAsText(file, "UTF-8");
+                    e.target.value = "";
+                });
+
+                $("btnImportJson").addEventListener("click", importJsonText);
+
+                function importJsonText() {
+                    var raw = $("txtImportJson").value.trim();
+                    if (!raw) {
+                        toast("กรุณาวางข้อมูล JSON ก่อนนำเข้า", "err");
+                        return;
+                    }
+                    try {
+                        var parsed = JSON.parse(raw);
+                        var arr = Array.isArray(parsed) ? parsed : [parsed];
+                        var added = arr.filter(function (item) {
+                            return item && item.question && Array.isArray(item.options) && item.options.length >= 4;
+                        }).map(function (item, idx) {
+                            return {
+                                id: "imp_" + Date.now() + "_" + idx,
+                                category: item.category || CAT_1,
+                                section: item.section || "ทั่วไป",
+                                question: String(item.question),
+                                options: item.options.slice(0, 5).map(String),
+                                answer: Math.min(4, Math.max(0, parseInt(item.answer, 10) || 0)),
+                                explanation: String(item.explanation || "")
+                            };
+                        });
+                        if (!added.length) {
+                            toast("ไม่พบข้อมูลข้อสอบที่ถูกต้องใน JSON", "err");
+                            return;
+                        }
+                        state.questions = state.questions.concat(added);
+                        saveQuestions();
+                        $("txtImportJson").value = "";
+                        renderManage();
+                        toast("นำเข้าข้อสอบสำเร็จ " + added.length + " ข้อ!", "ok");
+                    } catch (e) {
+                        toast("รูปแบบ JSON ไม่ถูกต้อง", "err");
+                    }
+                }
+
+                $("btnResetBank").addEventListener("click", function () {
+                    openConfirm("คืนค่าคลังข้อสอบเริ่มต้น?", "ข้อสอบที่เพิ่มเองจะถูกลบและคืนค่าคลังข้อสอบมาตรฐาน 100 ข้อกลับมา ยืนยันหรือไม่?", function () {
+                        state.questions = JSON.parse(JSON.stringify(EMBEDDED_QUESTIONS));
+                        saveQuestions();
+                        renderManage();
+                        toast("คืนค่าคลังข้อสอบเริ่มต้นเรียบร้อยแล้ว", "ok");
+                    });
+                });
+
+                // Confirm Modal Buttons
+                $("btnConfirmCancel").addEventListener("click", closeConfirm);
+                $("btnConfirmOk").addEventListener("click", function () {
+                    var fn = state.confirmAction;
+                    closeConfirm();
+                    if (typeof fn === "function") fn();
+                });
+
+                // Keyboard shortcuts
+                document.addEventListener("keydown", function (e) {
+                    if (!state.session.active) return;
+                    var tag = document.activeElement ? document.activeElement.tagName : "";
+                    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+                    var k = e.key.toLowerCase();
+                    if (k === "1" || k === "ก") selectOption(0);
+                    else if (k === "2" || k === "ข") selectOption(1);
+                    else if (k === "3" || k === "ค") selectOption(2);
+                    else if (k === "4" || k === "ง") selectOption(3);
+                    else if (k === "5" || k === "จ") selectOption(4);
+                    else if (e.key === "ArrowLeft") $("btnPrevQ").click();
+                    else if (e.key === "ArrowRight") $("btnNextQ").click();
+                });
+            }
+
+            // ==================== BOOTSTRAP ====================
+            function init() {
+                loadPrefs();
+                applyPrefs();
+                loadQuestions();
+                loadStats();
+                setupLockListeners();
+                bindEvents();
+                renderHome();
+                if (state.prefs.lockMode) requestWakeLock();
+                restoreSessionIfAny();
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
